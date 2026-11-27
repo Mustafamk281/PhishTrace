@@ -18,7 +18,7 @@ from .engine import analyze_eml
 from .engine.findings import finding
 from .engine.report import build_report
 from .engine.rules import default_config, merge_config, validate_config
-from .engine.upload import sanitize_filename
+from .engine.upload import sanitize_filename, validate_upload
 from .errors import (AppError, AuthInvalid, ConfirmationRequired, Conflict, Forbidden, NotFound,
                      ValidationFailed)
 from .redact import mask_email, redact_details, redact_note
@@ -35,6 +35,11 @@ class Service:
         self.settings = settings
         self.repo = Repository(settings.db_path)
         self.limiter = security.RateLimiter()
+
+        self.dummy_password_hash = security.hash_password(
+            secrets.token_urlsafe(32),
+            settings.pbkdf2_iterations
+        )
 
     # ================================================================ helpers
     def audit(self, action: str, outcome: str, actor: dict | None = None, *, target_type=None,
@@ -107,14 +112,16 @@ class Service:
         row = self.repo.get_user_by_name(username)
         now = datetime.now(timezone.utc)
         if row is None:
-            security.verify_password(password, security.DUMMY_HASH)  # equalise timing
+            security.verify_password(password, self.dummy_password_hash)
             self.audit("auth.login_failed", "failure", None, ip=ip, details={"username": username[:64], "reason": "unknown user"})
             raise AuthInvalid()
         actor = dict(row)
         if not row["active"]:
+            security.verify_password(password, self.dummy_password_hash)
             self.audit("auth.login_failed", "failure", actor, ip=ip, details={"reason": "account disabled"})
             raise AuthInvalid()
         if row["locked_until"] and security.parse_ts(row["locked_until"]) > now:
+            security.verify_password(password, self.dummy_password_hash)
             self.audit("auth.login_failed", "failure", actor, ip=ip, details={"reason": "account locked"})
             raise AuthInvalid()
         if not security.verify_password(password, row["password_hash"]):
@@ -173,6 +180,38 @@ class Service:
         self.authorize(user, ("admin", "analyst"), action="case.submit", ip=ip)
         self.limiter.hit("upload", user["id"], self.settings.upload_rate_per_minute)
         safe_name = sanitize_filename(filename)
+
+        try:
+            validate_upload(
+                filename,
+                data,
+                max_bytes=self.settings.max_upload_bytes,
+                max_header_lines=self.settings.max_header_lines
+            )
+
+            if safe_name != filename:
+                validate_upload(
+                    safe_name,
+                    data,
+                    max_bytes=self.settings.max_upload_bytes,
+                    max_header_lines=self.settings.max_header_lines
+                )
+
+        except AppError as exc:
+            self.audit(
+                "case.reject",
+                "rejected",
+                user,
+                ip=ip,
+                details={
+                    "filename": safe_name,
+                    "size": len(data),
+                    "code": exc.code,
+                    "reason": exc.message
+                }
+            )
+            raise
+
         sha = hashlib.sha256(data).hexdigest()
 
         existing = self.repo.find_case_by_sha256(sha) if data else None

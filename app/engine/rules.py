@@ -60,7 +60,7 @@ DEFAULT_CONFIG: dict = {
 }
 
 RECOMMENDED_ACTIONS = {
-    "clean": "No action required. Release to the recipient; keep the case for reference.",
+    "clean": "No strong indicators detected. This does not guarantee legitimacy; use analyst judgment before release.",
     "suspicious": "Hold the message, warn the recipient not to click links or open attachments, "
                   "and have an analyst review the listed indicators.",
     "phishing": "Quarantine the message, block the sender domain and linked hosts, search mailboxes "
@@ -72,33 +72,121 @@ def default_config() -> dict:
     return copy.deepcopy(DEFAULT_CONFIG)
 
 
+
 def validate_config(cfg: dict) -> list[str]:
-    """Return a list of problems; empty means valid. Prevents admins saving a broken ruleset."""
+
     problems: list[str] = []
-    th = cfg.get("thresholds", {})
-    s, p = th.get("suspicious"), th.get("phishing")
-    if not (isinstance(s, int) and isinstance(p, int) and 1 <= s < p <= 100):
-        problems.append("thresholds must be integers with 1 <= suspicious < phishing <= 100")
-    rules = cfg.get("rules", {})
+
+    unknown = set(cfg) - set(DEFAULT_CONFIG)
+
+    if unknown:
+        problems.append(
+            "unknown configuration fields: "
+            + ", ".join(sorted(unknown))
+        )
+
+    th = cfg.get("thresholds")
+
+    if not isinstance(th, dict):
+        problems.append("thresholds must be an object")
+        th = {}
+
+    if set(th) - {"suspicious", "phishing"}:
+        problems.append("unknown threshold fields")
+
+    s = th.get("suspicious")
+    p = th.get("phishing")
+
+    if not (
+        type(s) is int
+        and type(p) is int
+        and 1 <= s < p <= 100
+    ):
+        problems.append(
+            "thresholds must be integers with "
+            "1 <= suspicious < phishing <= 100"
+        )
+
+    rules = cfg.get("rules")
+
+    if not isinstance(rules, dict):
+        problems.append("rules must be an object")
+        rules = {}
+
+    if set(RULE_CATALOGUE) - set(rules):
+        problems.append("required rules are missing")
+
     for rid, r in rules.items():
+
         if rid not in RULE_CATALOGUE:
             problems.append(f"unknown rule {rid}")
             continue
+
+        if not isinstance(r, dict):
+            problems.append(
+                f"{rid}: rule must be an object"
+            )
+            continue
+
+        if set(r) - {"weight", "enabled"}:
+            problems.append(
+                f"{rid}: unknown rule fields"
+            )
+
         w = r.get("weight")
-        if not isinstance(w, int) or not 0 <= w <= 100:
-            problems.append(f"{rid}: weight must be an integer 0-100")
+
+        if type(w) is not int or not 0 <= w <= 100:
+            problems.append(
+                f"{rid}: weight must be an integer 0-100"
+            )
+
         if not isinstance(r.get("enabled"), bool):
-            problems.append(f"{rid}: enabled must be true/false")
-    for key in ("protected_domains", "url_shorteners", "suspicious_tlds", "urgency_phrases"):
+            problems.append(
+                f"{rid}: enabled must be true/false"
+            )
+
+    list_fields = (
+        "protected_domains",
+        "url_shorteners",
+        "suspicious_tlds",
+        "urgency_phrases"
+    )
+
+    for key in list_fields:
+
         val = cfg.get(key)
-        if not isinstance(val, list) or not all(isinstance(x, str) and 0 < len(x) <= 100 for x in val) or len(val) > 200:
-            problems.append(f"{key} must be a list of up to 200 short strings")
-    for key, lo, hi in (("max_subdomains", 1, 20), ("max_hop_delay_seconds", 60, 604800),
-                        ("clock_skew_tolerance_seconds", 0, 86400)):
+
+        if (
+            not isinstance(val, list)
+            or not all(
+                isinstance(x, str)
+                and 0 < len(x) <= 100
+                for x in val
+            )
+            or len(val) > 200
+        ):
+            problems.append(
+                f"{key} must be a list of "
+                "up to 200 short strings"
+            )
+
+    numeric_fields = (
+        ("max_subdomains", 1, 20),
+        ("max_hop_delay_seconds", 60, 604800),
+        ("clock_skew_tolerance_seconds", 0, 86400)
+    )
+
+    for key, lo, hi in numeric_fields:
+
         v = cfg.get(key)
-        if not isinstance(v, int) or not lo <= v <= hi:
-            problems.append(f"{key} must be an integer {lo}-{hi}")
+
+        if type(v) is not int or not lo <= v <= hi:
+            problems.append(
+                f"{key} must be an integer {lo}-{hi}"
+            )
+
     return problems
+
 
 
 def merge_config(base: dict, changes: dict) -> dict:
