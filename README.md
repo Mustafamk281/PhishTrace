@@ -1,108 +1,45 @@
-# MailForensics — Email Header and Phishing Investigator
+# PhishTrace: An Explainable Forensic Portal for Email Header and Phishing Analysis
 
-Information Security project · Proposal 40 · Class 3, Group 8
+Information Security project | M. Mustafa (23L-0596) and Zeeshan Zahid (23L-0645).
 
-A local forensic portal that analyses saved `.eml` files for **routing, authentication, link, attachment
-and impersonation indicators**, returns an **explainable verdict** (every warning names its rule and
-evidence), and keeps a **tamper-evident audit trail** so any decision can be reproduced.
+PhishTrace is a local email forensic application. It analyzes saved EML evidence, records named rule findings, computes evidence hashes, and provides an explainable classical URL classifier as an advisory signal. It does not visit extracted URLs, render email HTML as active content, or execute attachments.
 
-Nothing in an uploaded email is ever executed, opened, rendered as HTML or fetched from the network.
+## Quick start (Windows PowerShell)
 
----
+Run these commands from the extracted project root. Python 3.13.3 was the verified development environment. Use the repository requirements file; retain the exact working package versions for submission.
 
-## 1. Setup (Windows, macOS or Linux — VS Code)
-
-Requirements: **Python 3.10 or newer** (check with `python --version`). No Docker, database server or
-internet access is needed after installing packages.
-
-```bash
-# 1. open the project folder in VS Code, then in the terminal:
+```powershell
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
-source .venv/bin/activate
-
-# 2. install dependencies
-pip install -r requirements.txt
-
-# 3. (optional) copy settings
-copy .env.example .env        # Windows   (macOS/Linux: cp .env.example .env)
-
-# 4. start the server
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python run.py
 ```
-Open **http://127.0.0.1:8000**.
 
-On the first start, three accounts (`admin`, `analyst`, `viewer`) are created with **random passwords**
-printed in the terminal and saved in `instance/FIRST_RUN_CREDENTIALS.txt`. Each user must change the
-password at first login. For a demo you can preset them in `.env` (see `.env.example`) *before* the first start.
+Open http://127.0.0.1:8000. On a fresh instance, the terminal and `instance/FIRST_RUN_CREDENTIALS.txt` contain temporary passwords for `admin`, `analyst` and `viewer`. Change each password at first login; do not share these credentials. To reset an existing password, stop the server and run `python scripts/reset_password.py admin` (substitute the intended account). The database is local; do not delete it merely to recover access.
 
-On Windows you can also double-click **`run_windows.bat`** (it creates the virtual environment the first time).
-In VS Code, the *Run and Debug* panel has "MailForensics: run server" and "run tests".
+## Demonstration
 
-## 2. Try it in two minutes
-1. Sign in as `analyst`, set a new password.
-2. Drag files from `fixtures/` onto the upload box:
-   * `t1_legit_statement.eml` → **clean**, score 0
-   * `t1_phish_credential.eml` → **phishing**, with 12 named indicators
-   * `t2_not_an_email.eml` → rejected before processing (`E_EML_STRUCTURE`)
-3. Open a case and look through the tabs; add a note; export the HTML report.
-4. Sign in as `admin` (private window) → Rules / Users / Audit log / Integrity.
+As analyst or administrator, upload `fixtures/t1_phish_credential.eml` and `fixtures/t1_legit_statement.eml`. Open Indicators, Machine Learning, Authentication, Links and IOCs & Related Cases. Compare the independent rule verdict and URL advisory scores. Upload `t5_same_msgid_altered.eml` and `t1_phish_attachment.eml` to demonstrate correlation and attachment hashing. Export JSON and HTML reports, and IOC JSON. As administrator, inspect audit and integrity pages. The restricted viewer has summary access only; full evidence and exports require authorization.
 
-## 3. Tests and measurements
-```bash
-python -m pytest               # 85 automated tests → reports/test_results.md
-python scripts/evaluate.py     # FP / FN / precision / recall / latency / coverage → reports/evaluation.md
-python scripts/make_fixtures.py   # (re)generate the synthetic test emails (deterministic)
+## Verify installation
+
+```powershell
+python -m pytest -o addopts="" -ra
+node --check static/app.js
+python -c "from app.engine.url_classifier import load_model; m,d=load_model(); print(d['model_name'],d['model_version'],d['threshold'])"
+python -u scripts/evaluate_hybrid.py
 ```
 
-## 4. Project structure
-```
-app/                     Layer 2 API/service + Layer 4 repository
-  main.py                  HTTP endpoints, CSRF, safe error handlers, security headers
-  services.py              business rules, server-side authorization, audit calls
-  security.py              password hashing, sessions, CSRF, rate limiter
-  repository.py            SQLite, append-only hash-chained audit log
-  schemas.py, errors.py    input validation, stable error codes
-  redact.py                masking / redaction helpers
-  engine/                Layer 3 security engine (pure, unit-testable)
-    upload.py              FR-1 safe upload + parsing
-    timeline.py            FR-2 header timeline
-    auth_results.py        FR-3 SPF/DKIM/DMARC + sender identity
-    urls.py                FR-4 URL features
-    attachments.py         FR-5 attachment hashes
-    pipeline.py            scoring and verdict
-    report.py              FR-7 report
-    rules.py, domains.py   rule catalogue / look-alike helpers
-static/                  Layer 1 browser interface (no frameworks, no CDN)
-fixtures/                Layer 5 safe synthetic test emails + labelled corpus
-tests/                   pytest suite (T1–T6, T-final, authz, audit, admin, units)
-scripts/                 make_fixtures, evaluate, backup, reset_password
-docs/                    design, architecture + diagrams, threat model, test plan, guides,
-                         limitations & ethics, final report, demo script, team plan, screenshots
-reports/                 generated test results and evaluation metrics
-```
+Last verified baseline: 176 tests passed, one non-blocking Starlette/httpx deprecation warning; model `hannousse_random_forest`, version `8ae817c90045`, threshold `0.43004552194970375`; policy 3.0.0. Node.js is needed for the optional JavaScript syntax check, not runtime. Do not rerun training to launch the application. `evaluate_hybrid.py` writes current evaluation outputs; preserve historical copies first.
 
-## 5. Documentation
-| Document | Contents |
-|---|---|
-| [01 Design specification](docs/01_design_specification.md) | traceability matrix, roles, data model, input / result schemas, audit format, rule list |
-| [02 Architecture](docs/02_architecture.md) | 5-layer design, data-flow diagram with trust boundaries, API |
-| [03 Threat model](docs/03_threat_model.md) | 16 STRIDE threats → mitigations → tests |
-| [04 Test plan](docs/04_test_plan.md) | T1–T6, T-final, supporting tests, how to run |
-| [05 User guide](docs/05_user_guide.md) | analyst and viewer |
-| [06 Administrator guide](docs/06_admin_guide.md) | users, rules, audit, integrity, configuration, backup / recovery |
-| [07 Limitations & ethics](docs/07_limitations_and_ethics.md) | |
-| [08 Final report](docs/08_final_report.md) | |
-| [09 Demo script](docs/09_demo_script.md) | 13-minute walkthrough + viva questions |
-| [10 Team plan](docs/10_team_plan.md) | member allocation, 5-week plan |
+## Required runtime and test artifacts
 
-## 6. Troubleshooting
-| Problem | Fix |
-|---|---|
-| `python` not found (Windows) | Install Python from python.org and tick "Add to PATH", or use `py` instead of `python` |
-| Port 8000 busy | Set `MF_PORT=8001` in `.env` |
-| Lost the first-run passwords | Stop the server, `python scripts/reset_password.py admin` |
-| Want a clean start | Stop the server and delete the `instance/` folder (this deletes all cases) |
-| Upload says "Security token missing" | Reload the page (session/CSRF token expired) |
+Keep `app/`, `static/`, `fixtures/`, `tests/`, `scripts/`, `run.py`, `pytest.ini`, `requirements.txt`, `models/` and `reports/ml/`. The deployed loader requires `models/candidates/hannousse_random_forest.joblib`, its metadata, `reports/ml/robust/validation_results.json`, `dataset_audit.json` and `split_manifest.csv`. The original loader is retained for historical tests and experiments; retain its artifacts and `reports/ml/dataset_summary.json`. Preserve all saved benchmark reports for the performance dashboard and tests. Do not use untrusted joblib files. Raw training CSVs and processed NPZ are not needed for normal inference; see `docs/11_ml_methodology.md` for reproduction.
+
+## Configuration and privacy
+
+The default server binds to loopback only. The original internal `MF_` environment variables, `mf_session` cookie and `mailforensics.db` filename are retained for compatibility. Defaults include 2 MiB uploads, 500 URLs, 25 attachments, 200 MIME parts and 500 header lines. The local instance contains sensitive material; exclude `instance/`, `.env`, credentials, backups, private emails, `.venv/` and caches from submission. Keep `.env.example` only after checking that it contains no real secrets. Do not expose the development server publicly.
+
+## Documentation
+
+See `docs/08_final_report.md` for the consolidated report; `docs/02_architecture.md`, `docs/03_threat_model.md`, `docs/04_test_plan.md` and `docs/11_ml_methodology.md` for technical details. The URL benchmark is 88.11% accurate on 1,691 held-out Hannousse URLs; the rule-led email benchmark is 95.95% accurate on 74 synthetic emails. These are separate tasks and not operational accuracy estimates. ML does not improve the automatic email verdict on the evaluated corpus.

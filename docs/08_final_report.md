@@ -1,145 +1,193 @@
-# MailForensics: Email Header and Phishing Investigator — Final Report
+# PhishTrace: An Explainable Forensic Portal for Email Header and Phishing Analysis
 
-**Course:** Information Security · **Proposal:** 40 · **Class 3, Group 8**
-**Team:** _Member A — name, roll no._ · _Member B — name, roll no._ · _Member C — name, roll no._ · _(Member D)_
-**Date:** _submission date_
+Information Security project | M. Mustafa (23L-0596), Zeeshan Zahid (23L-0645) | 27 November 2026
 
-> Every claim in this report links to a test, screenshot, log excerpt or measured result, as the
-> acceptance criteria require. Test names refer to `tests/`; results are in `reports/test_results.md`;
-> metrics in `reports/evaluation.md`; screenshots in `docs/screenshots/`.
+## 1. Introduction and objectives
 
----
+PhishTrace is a locally deployable email forensic portal that converts saved EML evidence into transparent findings, an explainable assessment and an exportable investigation record. Its purpose is to help an analyst inspect the evidence behind a decision instead of relying on an unexplained phishing label.
 
-## 1. Introduction
-Phishing remains the most common first step of an intrusion. When a user reports a suspicious email,
-an analyst has the raw message but must manually read headers, authentication results, links and
-attachments to decide what it is — and later justify that decision. **MailForensics** turns a saved
-`.eml` file into an explainable, reproducible verdict: every warning names the rule that fired and the
-exact evidence it matched, every decision records the ruleset version that produced it, and every
-action is written to a tamper-evident audit log.
+The original proposal identified seven core requirements: safe upload, header timeline, authentication result parsing, static URL analysis, attachment hashing, case notes and report generation. Following the instructor’s feedback, classical machine learning was added as an essential component. The final implementation also includes a model evaluation dashboard and exact-match IOC correlation.
 
-### Objectives (from the proposal) and how they were met
-| Objective | Result | Evidence |
-|---|---|---|
-| Complete input-to-result workflow | Upload → 5 analysis stages → verdict → notes → report | `docs/screenshots/03_case_indicators.png`, `test_t1_legit_phish.py` |
-| Every warning / score / decision explainable | Score = sum of listed rule weights; each finding has explanation + evidence | `test_phishing_message_names_specific_indicators` |
-| Protect data, credentials, sessions, uploads, logs | 16-threat model, each mitigation tested | `docs/03_threat_model.md`, `test_authz.py`, `test_audit.py` |
-| Measure effectiveness with positive, negative, edge and misuse tests | 85 automated tests + labelled 74-message corpus | `reports/test_results.md`, `reports/evaluation.md` |
+### Objectives
 
-## 2. System overview
-* **Users:** administrator (rules, users, audit), analyst (normal workflow), restricted viewer (summaries).
-  Authorization is enforced on the server (`Service.authorize`), not in the UI.
-* **Architecture:** the five layers required by the proposal (browser UI, API/service, security engine,
-  repository with append-only audit, test fixtures) — `docs/02_architecture.md`, `docs/diagrams/architecture.png`.
-* **Data flow and trust boundaries:** `docs/diagrams/dfd.png` (four boundaries: browser, server,
-  parsing boundary for untrusted bytes, disk).
-* **Stack:** Python, FastAPI, standard `email` parser, BeautifulSoup, SQLite, vanilla JavaScript — exactly
-  the stack suggested in the proposal. Runs from VS Code on a laptop, no Docker or paid services.
+- Provide an end-to-end workflow from EML upload to forensic report export.
+- Link detection decisions to named rules, weights and recorded evidence.
+- Preserve original evidence and record security-relevant actions.
+- Train and evaluate a classical URL classifier using reproducible domain-disjoint splits.
+- Provide independent ML explanations without allowing unreliable URL predictions to override forensic decisions.
 
-## 3. Functional requirements
-| FR | Implementation | Demonstration |
-|---|---|---|
-| FR-1 Safe EML upload | Extension, size (before and during reading), binary magic bytes, header structure, required headers, MIME part / header / attachment limits; rejected files are audited; exact duplicates detected by SHA-256 | `test_t2_malformed.py`, `test_t_final_robustness.py`, `test_t5_duplicates.py` |
-| FR-2 Header timeline | Received headers parsed into hops (from, by, IP + type, protocol, time, delay); clock anomalies, long delays, missing routing trail | `docs/screenshots/04_timeline.png`, `test_clock_anomaly_detected` |
-| FR-3 SPF/DKIM/DMARC parsing | Top-most Authentication-Results trusted (injected lower copies ignored), Received-SPF fallback; Reply-To / Return-Path / display-name / look-alike / mixed-script identity checks | `docs/screenshots/05_authentication.png`, `test_injected_authentication_results_header_is_not_trusted` |
-| FR-4 URL features | Links from decoded HTML and text (never fetched): text ≠ destination, raw IP (incl. decimal/hex), `@` trick, punycode, look-alike, shortener, excessive subdomains, no HTTPS, suspicious TLD | `docs/screenshots/07_links.png`, `test_t4_misleading_links.py` |
-| FR-5 Attachment hashes | SHA-256 + MD5 in memory; double extension, executable, macro, magic-byte mismatch, HTML attachment; never written or executed | `docs/screenshots/06_attachments.png`, `test_message_and_attachment_hashes_are_correct` |
-| FR-6 Case notes | Append-only notes (DB triggers), automatic redaction of passwords / keys / card / CNIC numbers, triage workflow | `docs/screenshots/08_notes_redaction.png`, `test_notes_are_added_redacted_and_append_only` |
-| FR-7 Report | Sanitised JSON and printable HTML; masked mailboxes, defanged URLs, no bodies; report SHA-256 makes later edits detectable | `docs/screenshots/18_html_report.png`, `test_json_report_is_sanitised`, `test_exported_report_is_self_verifying` |
+### Scope
 
-Note: the proposal's acceptance criteria mention "six functional requirements" but list seven; all seven are implemented.
+The system runs on an ordinary laptop using Python, FastAPI, SQLite, JavaScript, the standard email parser, BeautifulSoup and scikit-learn. No paid services, external website interaction, active payload execution, production hosting or live cryptographic authentication verification are required.
 
-## 4. Security design
-### 4.1 Detection method (the "explicit security method")
-33 named rules in five stages (`docs/01_design_specification.md` §7). Score = sum of the weights of the
-**distinct** enabled rules that fired, capped at 100; verdict by two thresholds (30 suspicious, 60 phishing).
-Rule IDs, weights, thresholds, ruleset version and engine version are stored with each result, so any
-decision can be reproduced from the stored evidence (`test_rule_change_is_traceable_end_to_end`).
+## 2. Functional requirements and design
 
-### 4.2 Protection of the system itself
-| Control | Implementation | Evidence |
-|---|---|---|
-| Password storage | PBKDF2-HMAC-SHA256, 600 000 iterations, random salt | `test_passwords_and_tokens_not_stored_in_plaintext` |
-| Brute force | Lockout (5 tries / 15 min), per-IP rate limit, generic errors | `test_account_lockout_and_admin_unlock`, `test_login_rate_limit` |
-| Sessions | Random token stored hashed; HttpOnly + SameSite=Strict; idle 30 min / absolute 8 h; revoked on role change | `test_idle_session_expires`, `test_privilege_change_revokes_sessions` |
-| CSRF | Per-session token in `X-CSRF-Token` header | `test_csrf_required_for_state_changes` |
-| Authorization | Server-side role checks; generic denial; denial logged | `test_unauthenticated_and_unauthorised_requests`, `docs/screenshots/14_viewer_denied.png` |
-| Injection | Parameterised SQL, allow-listed columns, escaped LIKE, strict schemas | `test_search_filter_is_injection_safe` |
-| Stored XSS | textContent rendering, CSP `self`, HTML-escaped reports | `test_html_report_escapes_attacker_content` |
-| Safe errors | Stable codes + reference id, no stack traces | `test_internal_failure_is_safe` |
-| Audit | Append-only (triggers), SHA-256 hash chain, redaction | `test_chain_detects_tampering`, `docs/screenshots/15_audit_log_verified.png` |
-| Evidence integrity | Content-addressed files re-hashed at start-up and before re-analysis | `test_tampered_stored_evidence_is_detected`, `docs/screenshots/16_integrity.png` |
-| High-impact actions | Rule change, user change, evidence purge require admin + explicit confirmation | `test_rule_change_requires_confirmation_and_admin`, `test_evidence_purge_requires_typed_confirmation` |
+| Requirement | Implementation |
+| --- | --- |
+| FR-1: Safe upload | Server-side validation, size and structure limits, original evidence SHA-256, duplicate detection. |
+| FR-2: Header timeline | Received-hop extraction and chronological anomaly indicators. |
+| FR-3: Authentication | Recorded SPF, DKIM and DMARC claims; sender impersonation and mismatch indicators. |
+| FR-4: URL analysis | Static lexical and mismatch rules; 32-feature classical URL classifier. |
+| FR-5: Attachment hashing | Static metadata and cryptographic hashes; attachments never executed. |
+| FR-6: Case notes | Authorized investigation notes with recognizable-secret redaction. |
+| FR-7: Reports | Escaped HTML and JSON, best-effort privacy reduction and canonical SHA-256 checksum. |
+| Extensions | ML performance dashboard, IOC inventory, export and related-case correlation. |
 
-Full threat model (16 threats, STRIDE, mapped to mitigations and tests): `docs/03_threat_model.md`.
+### Rule-based decision
 
-## 5. Evaluation
-### 5.1 Mandatory test cases
-All mandatory cases T1–T6 and T-final are automated and record *input, expected result, actual result,
-evidence and pass/fail* (`reports/test_results.md`). **Result: 85 / 85 automated tests passed (100 %)**,
-above the 80 % acceptance threshold, with no open authorization, injection, secret-exposure or
-unsafe-file-handling defects.
+The score is the sum of weights of distinct enabled rules, capped at 100. The default thresholds are 30 for suspicious and 60 for phishing. Administrators may change rules through versioned configuration. Each result retains its rule findings, weights, severity, version and recommended action. Triage is a separate analyst-controlled status.
 
-### 5.2 Detection metrics (rule-based project: coverage, FP, FN, latency)
-Corpus: 74 labelled synthetic messages (37 phishing, 37 legitimate), including 4 deliberately hard cases.
-Positive = verdict *suspicious* or *phishing*. Source: `reports/evaluation.md` (re-generate with `python scripts/evaluate.py`).
+### Roles
 
-| Metric | Value |
-|---|---|
-| True positives / false negatives | 35 / 2 |
-| True negatives / false positives | 36 / 1 |
-| Precision | 97.2 % |
-| Recall (detection rate) | 94.6 % |
-| False-positive rate | 2.7 % |
-| Decision latency (mean / p95) | ≈ 3 ms / ≈ 5 ms per message |
-| Rule coverage | 90.9 % of rules fired on the corpus (all 33 are exercised by the test suite) |
+Administrators manage users, rules, audit and integrity in addition to investigation. Analysts can investigate, annotate, reanalyze and export. Viewers have restricted summary access. Server-side checks enforce authorization independently of the browser.
 
-**Errors explained.** Both false negatives are the hard cases by design: a business-email-compromise
-message from a genuinely compromised internal account (authentication passes, no links) and a phish sent
-through clean, authenticated infrastructure. The false positive is a legitimate marketing email that uses
-a URL shortener, plain-HTTP tracking and a Reply-To on a support domain. These show the limits of header
-and URL rules (see §7) and are exactly the trade-off visible in the threshold sweep: raising the
-suspicious threshold to 40 removes the false positive but doubles missed phishing (FN 2 → 4).
+## 3. Architecture and trust boundaries
 
-### 5.3 Illustrative working example (proposal page 3)
-1. Analyst signs in and submits a normal sample → *clean*, score 0, no critical warning (`t1_legit_statement.eml`).
-2. Analyst submits a suspicious variant → *phishing*, naming each indicator, not just "unsafe" (`docs/screenshots/03_case_indicators.png`).
-3. Both appear in history with filters; a sanitised report is exported (`docs/screenshots/02_case_list.png`, `18_html_report.png`).
-4. Administrator raises one threshold and one rule weight with a reason → ruleset v2 (`09_rules_before_save.png`, `10_rules_saved_history.png`).
-5. Analyst re-analyses: score 30 → 50 under v2; both results kept and the change is traceable in the audit log (`11_history_after_rule_change.png`, `15_audit_log_verified.png`).
-6. A viewer trying to open the protected record receives a generic denial, which is logged without exposing the record (`14_viewer_denied.png`).
+The system follows a layered architecture with a browser interface, an API/service layer, a forensic engine, a repository and offline evaluation fixtures. ML inference and IOC correlation are independent components rather than replacements for the rule engine.
 
-## 6. Deliverables checklist
-| Deliverable (proposal) | Location |
-|---|---|
-| Source and setup guide | `app/`, `static/`, `README.md` |
-| Sanitised sample data | `fixtures/`, `scripts/make_fixtures.py` |
-| Architecture / data-flow diagrams | `docs/02_architecture.md`, `docs/diagrams/` |
-| Threat model | `docs/03_threat_model.md` |
-| Test plan / results | `docs/04_test_plan.md`, `reports/test_results.md`, `reports/evaluation.md` |
-| User and administrator guide | `docs/05_user_guide.md`, `docs/06_admin_guide.md` |
-| Limitations and ethics statement | `docs/07_limitations_and_ethics.md` |
-| Final report | this document |
-| Reproducible 10–15 min demonstration | `docs/09_demo_script.md` |
+![Figure 1. Logical application architecture.](diagrams/architecture.png)
 
-## 7. Limitations and future work
-Rule-based detection misses phishing from clean or compromised infrastructure; metrics are on synthetic
-data; no live DNS/DKIM verification, link visiting or malware sandboxing (all out of scope); look-alike
-detection is heuristic; the audit chain detects but cannot prevent tampering by someone controlling the
-laptop. Details: `docs/07_limitations_and_ethics.md`.
-Future work: optional offline DKIM signature verification with cached keys; full Public Suffix List;
-threat-intelligence hash lookup from a local feed; ML text classifier as an *additional* explainable signal;
-signed (HMAC) audit head anchored externally.
+The API accepts untrusted input and validates the session, role and request. The service coordinates evidence retention and analysis. SQLite stores cases, analyses, notes, rules, users, sessions and audit events. Raw EML bytes are retained separately. Model artifacts and feature metadata must originate from a trusted local distribution.
 
-## 8. Conclusion
-MailForensics meets all seven functional requirements and every mandatory evaluation case. It produces
-explainable, reproducible verdicts from untrusted email files without ever executing, opening or fetching
-attacker content, and it protects its own data, users and audit trail according to a tested threat model.
+## 4. Data flow and evidence handling
 
-## Appendix A — Team contributions
-| Member | Role (proposal) | Main components |
-|---|---|---|
-| A | Backend / data / authentication | `app/main.py`, `app/services.py`, `app/security.py`, `app/repository.py` |
-| B | Security engine / evaluation fixtures | `app/engine/*`, `fixtures/`, `scripts/make_fixtures.py`, `scripts/evaluate.py` |
-| C | Frontend / reporting / integration | `static/*`, `app/engine/report.py`, docs and screenshots |
-| D (if 4) | Automation, security testing, packaging, QA | `tests/`, `pytest.ini`, `scripts/backup.py`, packaging |
+![Figure 2. Data-flow diagram with application trust boundary.](diagrams/dfd.png)
+
+Original evidence is hashed and preserved. Duplicate evidence is identified using SHA-256. Distinct EML files sharing a recorded Message-ID may be retained as separate cases. Reanalysis adds a historical record instead of rewriting the original evidence. Stored data is accessed through authorized service operations.
+
+URL strings and attachment contents are handled offline. The system does not resolve or visit extracted links, verify authentication via DNS, or execute attachments. Reports use escaped output and privacy filtering; IOC exports omit full URLs, bodies, mailbox addresses and raw Message-IDs. These controls reduce risk but do not guarantee anonymity.
+
+## 5. Classical machine learning methodology
+
+The original PhiUSIIL experiment used 234,891 cleaned records and domain-separated partitions. Although its Random Forest achieved 97.87% internal test accuracy, all legitimate training URLs were HTTPS homepages. Subsequent diagnostics showed that this structural shortcut caused excessive warnings on other URL structures.
+
+LegitPhish was audited rather than merged: 61,844 records remained after excluding overlapping domains, of which only 275 were legitimate. The imbalance did not address the original limitation. The Hannousse dataset supplied both legitimate and phishing non-root and HTTP URLs.
+
+| Hannousse partition | URLs | Legitimate | Phishing | Domains |
+| --- | --- | --- | --- | --- |
+| Train | 5,073 | 2,621 | 2,452 | 3,525 |
+| Validation | 1,692 | 874 | 818 | 1,164 |
+| Test | 1,691 | 874 | 817 | 1,091 |
+
+The source contained 11,430 URLs. Cleaning retained 11,411 and removal of domains present in PhiUSIIL left 8,456 records. Labels were standardized to 0 for legitimate and 1 for phishing. Grouped five-fold stratification (seed 42) assigned fold 0 to testing, fold 1 to validation and the remaining folds to training. No domain overlap occurred between partitions.
+
+### Features and model selection
+
+Thirty-two lexical features cover lengths, character ratios, separators, domain structure, HTTPS, explicit scheme, IP hosts, user information, ports, punycode, shorteners, suspicious terms, path depth and entropy. Precomputed website features were not used. Logistic Regression used standardized features, balanced weights and 2,000 maximum iterations. Random Forest used 100 trees, maximum depth 18, minimum leaf size 2 and balanced weights.
+
+Thresholds maximized validation F1. Random Forest achieved validation F1 0.87279 versus 0.82426 for Logistic Regression and was selected before testing. Its threshold is 0.43004552194970375 and the frozen artifact version is 8ae817c90045.
+
+## 6. URL benchmark and explainability
+
+All three models were evaluated on the same 1,691 held-out Hannousse URLs. The original model is a cross-source transfer baseline; the candidates are evaluated within the Hannousse source on unseen domains. These results are not estimates of contemporary operational accuracy.
+
+| Metric | Original RF | Hannousse LR | Hannousse RF |
+| --- | --- | --- | --- |
+| Accuracy | 58.19% | 80.43% | 88.11% |
+| Precision | 53.64% | 73.82% | 85.16% |
+| Recall | 99.14% | 92.17% | 91.31% |
+| F1 | 69.62% | 81.98% | 88.13% |
+| ROC-AUC | 66.50% | 92.38% | 95.45% |
+| False-positive rate | 80.09% | 30.55% | 14.87% |
+| False-negative rate | 0.86% | 7.83% | 8.69% |
+
+| Model | TP | TN | FP | FN |
+| --- | --- | --- | --- | --- |
+| Original RF | 810 | 174 | 700 | 7 |
+| Hannousse LR | 753 | 607 | 267 | 64 |
+| Hannousse RF | 746 | 744 | 130 | 71 |
+
+The candidate reduces errors from 707 to 201 on the common test set and reduces legitimate non-root FPR from 100% to 22.81%. The trade-off is a higher false-negative rate; homepage phishing FNR remains 43.55%. RF training took 0.9553 seconds in the reported run.
+
+### Local explanations
+
+Tree-path changes in class probability are accumulated per feature and averaged over the forest. The baseline plus contributions reconstructs the raw score. All 79 candidate URL explanations were generated with a maximum reconstruction error of 2.22 × 10⁻¹⁶. The contributions describe model behavior, not causal effects.
+
+## 7. Email evaluation and Hybrid V3
+
+The email corpus contains 74 synthetic messages, 37 legitimate and 37 phishing. Suspicious and phishing verdicts count as positive. ML-only metrics use only the 64 emails with scored URLs. The two benchmarks must not be conflated.
+
+| Method (email level) | N | Accuracy | F1 | FP | FN |
+| --- | --- | --- | --- | --- | --- |
+| Rules only | 74 | 95.95% | 95.89% | 1 | 2 |
+| Original raw ML | 64 | 43.75% | 60.87% | 36 | 0 |
+| Candidate raw ML | 64 | 56.25% | 66.67% | 28 | 0 |
+| Candidate + unrestricted escalation* | 74 | 60.81% | 71.29% | 28 | 1 |
+| Hybrid V3 (final) | 74 | 95.95% | 95.89% | 1 | 2 |
+
+*Counterfactual experiment only. Unrestricted escalation with the candidate identifies one additional phishing message but adds 27 false positives. The final system therefore retains the rule verdict and exposes ML warnings independently. The proposal originally anticipated review on disagreement; V3 makes these warnings advisory rather than mandating review for ML-only disagreement because of the observed false positives.
+
+| Final V3 measurement | Result |
+| --- | --- |
+| Precision / recall | 97.22% / 94.59% |
+| TP / TN / FP / FN | 35 / 36 / 1 / 2 |
+| ML-scored emails / abstentions | 64 / 10 |
+| URLs scored / warning emails | 79 / 56 |
+| Signal differences / automatic escalations | 28 / 0 |
+| Mean / p95 pipeline latency | 51.20 / 87.06 ms |
+| Mean / p95 ML latency | 41.44 / 71.01 ms |
+
+The final review rate is 48.65%. ML adds investigation evidence but does not improve automatic email classification accuracy on this corpus. Latency excludes browser and HTTP overhead.
+
+## 8. Security analysis and residual risks
+
+| Threat | Mitigation | Residual risk |
+| --- | --- | --- |
+| Password guessing | Salted PBKDF2, rate limit, lockout | Local secrets; rate limits reset |
+| Session theft / CSRF | Random tokens, expiry, HttpOnly, SameSite, CSRF header | Local HTTP is not encrypted |
+| Unauthorized access | Server-side role enforcement | No tenant isolation |
+| SQL injection | Parameterized queries | New queries need review |
+| Stored XSS | Safe DOM text, escaped report, CSP | New rendering paths need review |
+| Malformed / oversized input | Size and structural limits | Not exhaustive resource protection |
+| SSRF / malware execution | Offline lexical analysis only | Cannot inspect live behavior |
+| Evidence / audit tampering | Evidence SHA-256; chained audit hashes | Full storage rewrite or truncation |
+| Privacy leakage | Host-only structured links and best-effort text redaction | Free-form data may retain secrets |
+| Model substitution | Artifact digest, feature schema and threshold checks | Untrusted joblib is unsafe |
+| Misclassification / attribution | Advisory ML, exact IOC matching | Human review remains necessary |
+
+The application is a local academic tool, not a hardened public service. Use only trusted model artifacts, restrict filesystem access, protect passwords and backups, and keep the server bound to loopback. A report digest is not a digital signature; an audit chain needs a separately trusted anchor to reliably detect complete reconstruction or truncation.
+
+## 9. Verification and investigation examples
+
+### Automated validation
+
+The latest verified complete local regression run on 27 November 2026 collected 176 tests and passed all 176 in 62.48 seconds, with a single non-blocking Starlette/httpx deprecation warning. This is the Phase 11 baseline. The post-branding run and complete release archive are separate verification steps.
+
+| Observed demonstration | Measured result |
+| --- | --- |
+| Credential phishing EML | Rule score 100; 12 findings; 3 unique URLs; maximum ML score 95.33%; phishing verdict retained. |
+| Legitimate statement EML | Rule score 0; 2 unique URLs; maximum ML score 83.76%; clean verdict retained; advisory difference displayed. |
+| IOC inventory | 8 indicators; 2 comparison cases scanned; 1 related case with 2 shared indicators. |
+| Report privacy tests | 8 passed; test secrets removed and hashes preserved. |
+| IOC tests | 13 passed; authorization, matching and export verified. |
+| Final model policy tests | 12 passed; model integrity, no automatic escalation and report integration. |
+
+### Lessons learned
+
+High within-source accuracy can conceal structural shortcuts. Dataset analysis and grouped splits are more informative than accuracy alone. A URL classifier and an email rule engine answer different questions. Combining both automatically may reduce overall reliability. Local explanations and independent advisory scores make model limitations inspectable without forcing a potentially incorrect decision.
+
+The final clean verdict does not guarantee legitimacy. Two synthetic phishing messages were missed by the rules, including a URL-free business email compromise example. These cases remain documented rather than hidden by threshold tuning.
+
+## 10. Conclusion and references
+
+PhishTrace delivers the seven proposed forensic capabilities plus a trained classical URL classifier, local explanations, an evaluation dashboard, IOC export and related-case matching. The final approach maintains rule-led decisions and provides independent ML evidence. Its 176-test baseline and repeatable experiments support a locally demonstrable academic investigation workflow.
+
+### Limitations and future work
+
+Future evaluation should use independently collected and authorized contemporary URL and email data, assess operational false positives, examine URL-free attacks, and improve resource-exhaustion and privacy testing. Key-backed integrity or trusted external audit anchoring would strengthen evidence authenticity. Deep learning, live website reputation and production deployment are outside the implemented scope.
+
+### Reproduction and supporting evidence
+
+The repository README documents installation and startup. The accompanying methodology records the data preparation, grouped splits, model comparison and evaluation commands. Saved artifacts are located in models/ and reports/ml/. The final archive must retain the provenance files required by model loading and exclude credentials, private evidence, live databases and backups.
+
+### References
+
+1. PhishTrace project proposal, M. Mustafa and Zeeshan Zahid. Original project requirements and scope.
+
+2. PhiUSIIL Phishing URL dataset. UCI Machine Learning Repository, dataset 967. https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset
+
+3. Hannousse, A., & Yahiouche, S. (2021). Web page phishing detection. Mendeley Data, V3. https://doi.org/10.17632/c2gw7fy2j4.3
+
+4. Hannousse, A., & Yahiouche, S. (2021). Towards benchmark datasets for machine learning based website phishing detection: An experimental study. https://doi.org/10.1016/j.engappai.2021.104347
+
+5. Project-generated evaluation records: reports/ml/robust/, reports/ml/hybrid_evaluation.json, and local regression output dated 27 November 2026.
