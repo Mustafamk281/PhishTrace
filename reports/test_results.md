@@ -1,6 +1,6 @@
 # Test results (generated automatically by `pytest`)
 
-Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acceptance threshold 80%.
+Run at 2026-11-27 13:45 UTC · **176/176 automated tests passed (100.0%)** · acceptance threshold 80%.
 
 ## T1
 
@@ -38,14 +38,14 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 | t4_misleading_links.eml — link containing 'unimail-login.example' | URL-TEXT-HREF-MISMATCH with that link as evidence | URL-TEXT-HREF-MISMATCH fired | text=https://www.securebank.example/doc -> href=https://www.securebank.example@198.51.100.66/doc text=portal.unimail.example -> href=https://unimail-login.examp | **PASS** |
 | t4_misleading_links.eml — link containing 'tinyurl.com' | URL-SHORTENER with that link as evidence | URL-SHORTENER fired | href=https://tinyurl.com/q4budget | **PASS** |
 | t4_misleading_links.eml — link containing 'docs-share.top' | URL-SUSPICIOUS-TLD with that link as evidence | URL-SUSPICIOUS-TLD fired | host=files.docs-share.top | **PASS** |
-| t1_legit_statement.eml — <a href=https://www.securebank.example/...>www.securebank.example/...</a> | no link features (negative control) | features [[], [], []] | 3 links | **PASS** |
+| t1_legit_statement.eml — matching link text | no link features (negative control) | features [[], [], []] | 3 links | **PASS** |
 
 ## T5
 
 | Input | Expected | Actual | Evidence | Status |
 |---|---|---|---|---|
 | t1_phish_credential.eml submitted twice | same case id returned, duplicate=true, one case, audited | 201->200, same id=True, cases=1 | case.duplicate audit events: 1 | **PASS** |
-| t5_same_msgid_altered.eml (same Message-ID as the statement, body changed) | new case (different hash) with HDR-MSGID-DUPLICATE pointing at the original case | new case=True, finding=yes | related case: af0236ff87a44164a872f8ff3a0145b5 | **PASS** |
+| t5_same_msgid_altered.eml (same Message-ID as the statement, body changed) | new case (different hash) with HDR-MSGID-DUPLICATE pointing at the original case | new case=True, finding=yes | related case: 2661b214d37b4247a320d31608033948 | **PASS** |
 
 ## T6
 
@@ -53,8 +53,8 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 |---|---|---|---|---|
 | audit row for a decision edited directly in SQLite (trigger dropped) | chain verification fails at that row | valid=False, reason=content hash mismatch | broken_at seq 5 | **PASS** |
 | t1_phish_attachment.eml (3 attachments) | evidence SHA-256/MD5 = hash of uploaded bytes; each attachment SHA-256 = hash of its decoded payload | evidence match=True, attachments match=True | evidence 41e3cb840257278c…; Invoice_88213.pdf.exe=0c9f7ab13ba6…, Payment_Form.docm=7a93da3ff931…, Remittance.pdf=6646fcdda944… | **PASS** |
-| stored evidence file modified on disk after upload | integrity check reports hash mismatch; re-analysis refused (409) | integrity ok=False, problems=[{'case_id': 'b3db60605d314e74a18e52c2f29d4e95', 'problem': 'evidence hash mismatch'}], reanalyze=409 | Stored evidence failed its integrity check; re-analysis refused. | **PASS** |
-| exported JSON report, then verdict edited to 'clean' | original verifies; edited report fails verification | original=True, edited=False | report_sha256 c4b5547c43915858… | **PASS** |
+| stored evidence file modified on disk after upload | integrity check reports hash mismatch; re-analysis refused (409) | integrity ok=False, problems=[{'case_id': 'e6566d2f63ec4e879fb007963aca8cd4', 'problem': 'evidence hash mismatch'}], reanalyze=409 | Stored evidence failed its integrity check; re-analysis refused. | **PASS** |
+| exported JSON report, then verdict edited to 'clean' | original verifies; edited report fails verification | original=True, edited=False | report_sha256 80083821d15069ca… | **PASS** |
 
 ## T-final
 
@@ -63,8 +63,8 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 | upload of 263633 bytes and 466944 bytes (limit 262144) | 413 E_FILE_TOO_LARGE; huge body refused by Content-Length before it is read | 413 E_FILE_TOO_LARGE; 413 E_FILE_TOO_LARGE | no case created | **PASS** |
 | file named .exe; empty .eml; request without a file | 415 E_FILE_TYPE; 400 E_FILE_EMPTY; 422 E_VALIDATION | 415 E_FILE_TYPE; 400 E_FILE_EMPTY; 422 E_VALIDATION | server-side validation, stable error codes | **PASS** |
 | no session uploads; viewer opens an existing and a non-existent case; viewer uploads | 401 for anonymous; identical generic 403 for both cases (no existence leak); 403 upload; attempts logged | anon 401; real 403 {'error': {'code': 'E_FORBIDDEN', 'message': 'Access denied.'}}; fake 403; upload 403 | 3 access.denied audit events, e.g. {'attempted': 'case.view', 'required_roles': ['admin', 'analyst']} | **PASS** |
-| same file submitted 5 times | one case, same id each time | 1 id(s), 1 case(s) | {'fc6ffc47e7924f95a455ef3ef1451d78'} | **PASS** |
-| unexpected exception inside a handler (simulated) | 500 E_INTERNAL with a reference id; no stack trace or secret text; error audited with same ref | 500 {'error': {'code': 'E_INTERNAL', 'message': 'An internal error occurred.', 'ref': '8b56e1fdb9ab'}} | audit error.internal ref=8b56e1fdb9ab | **PASS** |
+| same file submitted 5 times | one case, same id each time | 1 id(s), 1 case(s) | {'8f91465c3eb34123aeba7a29c2722ff5'} | **PASS** |
+| unexpected exception inside a handler (simulated) | 500 E_INTERNAL with a reference id; no stack trace or secret text; error audited with same ref | 500 {'error': {'code': 'E_INTERNAL', 'message': 'An internal error occurred.', 'ref': 'fbd5fda054e1'}} | audit error.internal ref=fbd5fda054e1 | **PASS** |
 | server restarted on the same instance/ directory | case, analysis and notes persist; audit chain and evidence verify at start-up; re-analysis works | case verdict phishing, notes 1, integrity ok=True, reanalyze 200 | system.start events: 2; chain checked 9 events | **PASS** |
 
 ## Admin rule change
@@ -83,7 +83,7 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 
 | Input | Expected | Actual | Evidence | Status |
 |---|---|---|---|---|
-| JSON export of the credential-phishing case | attachment download; masked mailboxes; defanged URLs; no message body; decision with ruleset/thresholds | attachment; filename="mailforensics_case_b436947a.json" | links ['hxxp://203[.]0[.]113[.]45/securebank/login', 'hxxps://bit[.]ly/3xSecure']; note 'Reported by s***@unimail.example' | **PASS** |
+| JSON export of the credential-phishing case | attachment download; masked mailboxes; defanged URLs; no message body; decision with ruleset/thresholds | attachment; filename="phishtrace_case_d4981b52.json" | links ['hxxp://203[.]0[.]113[.]45/[REDACTED]', 'hxxps://bit[.]ly/[REDACTED]']; note 'Reported by s***@unimail.example' | **PASS** |
 | email whose Subject contains <script> and <img onerror> | HTML report shows the text escaped, never as markup | escaped | html.escape on every value | **PASS** |
 
 ## All automated tests
@@ -149,6 +149,81 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 | `tests/test_fr_notes_report.py::test_json_report_is_sanitised` | passed |
 | `tests/test_fr_notes_report.py::test_notes_are_added_redacted_and_append_only` | passed |
 | `tests/test_fr_notes_report.py::test_triage_status_workflow` | passed |
+| `tests/test_ioc.py::test_indicator_extraction_and_privacy` | passed |
+| `tests/test_ioc.py::test_invalid_host_rejected[<script>.example]` | passed |
+| `tests/test_ioc.py::test_invalid_host_rejected[a@example.com]` | passed |
+| `tests/test_ioc.py::test_invalid_host_rejected[bad host.example]` | passed |
+| `tests/test_ioc.py::test_invalid_host_rejected[https://example.com/a]` | passed |
+| `tests/test_ioc.py::test_ioc_access_and_export[admin]` | passed |
+| `tests/test_ioc.py::test_ioc_access_and_export[analyst]` | passed |
+| `tests/test_ioc.py::test_ioc_access_denied[None-401]` | passed |
+| `tests/test_ioc.py::test_ioc_access_denied[viewer-403]` | passed |
+| `tests/test_ioc.py::test_matching_is_exact_and_typed` | passed |
+| `tests/test_ioc.py::test_missing_case` | passed |
+| `tests/test_ioc.py::test_related_cases` | passed |
+| `tests/test_ioc.py::test_scan_limit` | passed |
+| `tests/test_ml_final_policy.py::test_abstention_and_failure_handling[not_applicable-False]` | passed |
+| `tests/test_ml_final_policy.py::test_abstention_and_failure_handling[partial-True]` | passed |
+| `tests/test_ml_final_policy.py::test_abstention_and_failure_handling[unavailable-True]` | passed |
+| `tests/test_ml_final_policy.py::test_candidate_artifact_corruption` | passed |
+| `tests/test_ml_final_policy.py::test_candidate_deployment` | passed |
+| `tests/test_ml_final_policy.py::test_html_report_contains_final_policy` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[False-clean]` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[False-phishing]` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[False-suspicious]` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[True-clean]` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[True-phishing]` | passed |
+| `tests/test_ml_final_policy.py::test_rule_verdict_preserved[True-suspicious]` | passed |
+| `tests/test_ml_integration.py::test_duplicate_urls` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[clean-0-not_applicable-clean-False]` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[clean-0-ok-clean-False]` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[clean-0-partial-clean-True]` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[clean-1-ok-suspicious-True]` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[phishing-0-ok-phishing-True]` | passed |
+| `tests/test_ml_integration.py::test_hybrid_policy[suspicious-0-ok-suspicious-True]` | passed |
+| `tests/test_ml_integration.py::test_long_url_inference` | passed |
+| `tests/test_ml_integration.py::test_ml_excludes_raw_url_tokens` | passed |
+| `tests/test_ml_integration.py::test_ml_persisted_in_case` | passed |
+| `tests/test_ml_integration.py::test_ml_report_export` | passed |
+| `tests/test_ml_integration.py::test_model_checksum_rejects_corruption` | passed |
+| `tests/test_ml_integration.py::test_model_loads_successfully` | passed |
+| `tests/test_ml_integration.py::test_model_unavailable_fallback` | passed |
+| `tests/test_ml_integration.py::test_no_url_abstention` | passed |
+| `tests/test_ml_integration.py::test_prediction_explanation_consistency` | passed |
+| `tests/test_ml_integration.py::test_prediction_is_deterministic` | passed |
+| `tests/test_ml_integration.py::test_url_limit_reported` | passed |
+| `tests/test_ml_performance.py::test_anonymous_cannot_access_performance` | passed |
+| `tests/test_ml_performance.py::test_authorized_performance_access[admin]` | passed |
+| `tests/test_ml_performance.py::test_authorized_performance_access[analyst]` | passed |
+| `tests/test_ml_performance.py::test_missing_evaluation_reports` | passed |
+| `tests/test_ml_performance.py::test_viewer_cannot_access_performance` | passed |
+| `tests/test_ml_scope.py::test_applicable_warning_can_escalate` | passed |
+| `tests/test_ml_scope.py::test_raw_warning_cannot_escalate` | passed |
+| `tests/test_ml_scope.py::test_structural_scope[http://python.org/-expected2]` | passed |
+| `tests/test_ml_scope.py::test_structural_scope[https://192.0.2.10/-expected4]` | passed |
+| `tests/test_ml_scope.py::test_structural_scope[https://example.org/-expected3]` | passed |
+| `tests/test_ml_scope.py::test_structural_scope[https://python.org/-expected0]` | passed |
+| `tests/test_ml_scope.py::test_structural_scope[https://python.org/downloads/-expected1]` | passed |
+| `tests/test_ml_scope.py::test_unsupported_prediction_retained` | passed |
+| `tests/test_ml_scope.py::test_unsupported_url_cannot_suppress_rules` | passed |
+| `tests/test_report_privacy.py::test_embedded_secret_redaction` | passed |
+| `tests/test_report_privacy.py::test_report_preserves_ml_evidence` | passed |
+| `tests/test_report_privacy.py::test_report_privacy_end_to_end` | passed |
+| `tests/test_report_privacy.py::test_report_url_redaction[http://privateuser:privatepass@example.com:8080/account-hxxp://example[.]com/[REDACTED]]` | passed |
+| `tests/test_report_privacy.py::test_report_url_redaction[https://[2001:db8::1]/private?token=SECRET123-hxxps://[2001[:]db8[:][:]1]/[REDACTED]]` | passed |
+| `tests/test_report_privacy.py::test_report_url_redaction[https://[broken/private-[REDACTED-URL]]` | passed |
+| `tests/test_report_privacy.py::test_report_url_redaction[https://example.com/reset?token=SECRET123-hxxps://example[.]com/[REDACTED]]` | passed |
+| `tests/test_report_privacy.py::test_report_url_redaction[www.example.com/private/path?key=SECRET123-www[.]example[.]com/[REDACTED]]` | passed |
+| `tests/test_security_regressions.py::test_dummy_password_cost_matches_settings` | passed |
+| `tests/test_security_regressions.py::test_duplicate_does_not_bypass_file_type` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes0]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes1]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes2]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes3]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes4]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes5]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes6]` | passed |
+| `tests/test_security_regressions.py::test_invalid_config_shape_rejected[changes7]` | passed |
 | `tests/test_t1_legit_phish.py::test_legitimate_message_is_clean_without_critical_warning[t1_legit_statement.eml]` | passed |
 | `tests/test_t1_legit_phish.py::test_legitimate_message_is_clean_without_critical_warning[t1_legit_with_attachment.eml]` | passed |
 | `tests/test_t1_legit_phish.py::test_phishing_message_names_specific_indicators[t1_phish_attachment.eml-expected_rules1]` | passed |
@@ -175,3 +250,19 @@ Run at 2026-10-25 13:26 UTC · **85/85 automated tests passed (100.0%)** · acce
 | `tests/test_t_final_robustness.py::test_unauthenticated_and_unauthorised_requests` | passed |
 | `tests/test_t_final_robustness.py::test_unknown_route_and_bad_ids_fail_safely` | passed |
 | `tests/test_t_final_robustness.py::test_wrong_type_and_empty_file_rejected` | passed |
+| `tests/test_url_features.py::test_domain_grouping` | passed |
+| `tests/test_url_features.py::test_feature_extraction_deterministic` | passed |
+| `tests/test_url_features.py::test_feature_vector_shape` | passed |
+| `tests/test_url_features.py::test_invalid_urls[]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[https://]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[https://example.com/a b]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[https://example.com:99999/]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[javascript:alert(1)]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[mailto:user@example.com]` | passed |
+| `tests/test_url_features.py::test_invalid_urls[url6]` | passed |
+| `tests/test_url_features.py::test_ip_address_detection` | passed |
+| `tests/test_url_features.py::test_long_url_not_truncated` | passed |
+| `tests/test_url_features.py::test_normalization` | passed |
+| `tests/test_url_features.py::test_offline_feature_extraction` | passed |
+| `tests/test_url_features.py::test_percent_encoded_features` | passed |
+| `tests/test_url_features.py::test_userinfo_detection` | passed |

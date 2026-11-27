@@ -1,0 +1,18 @@
+{
+  "source_file": "Hannousse.csv",
+  "source_sha256": "21093e2902e5441c86a6daf95e86e7c332046e477fdf109a579d7bd81e586d6c",
+  "original_records": 11430,
+  "invalid_basic_records": 0,
+  "raw_duplicates_removed": 1,
+  "invalid_url_syntax": 8,
+  "conflicting_rows_removed": 0,
+  "normalized_duplicates_removed": 10,
+  "cleaned_records": 11411,
+  "overlapping_domain_records": 2955,
+  "overlapping_url_records": 166,
+  "independent_records": 8456,
+  "independent_class_counts": {
+    "0": 4369,
+    "1": 4087
+  }
+}

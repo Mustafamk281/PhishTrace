@@ -1,0 +1,386 @@
+{
+  "train": {
+    "samples": 5073,
+    "legitimate": 2621,
+    "phishing": 2452,
+    "unique_domains": 3525,
+    "structure": [
+      {
+        "subgroup": "all",
+        "class": "legitimate",
+        "samples": 2621,
+        "unique_domains": 2003
+      },
+      {
+        "subgroup": "all",
+        "class": "phishing",
+        "samples": 2452,
+        "unique_domains": 1528
+      },
+      {
+        "subgroup": "root",
+        "class": "legitimate",
+        "samples": 1083,
+        "unique_domains": 1040
+      },
+      {
+        "subgroup": "root",
+        "class": "phishing",
+        "samples": 258,
+        "unique_domains": 203
+      },
+      {
+        "subgroup": "non_root",
+        "class": "legitimate",
+        "samples": 1538,
+        "unique_domains": 971
+      },
+      {
+        "subgroup": "non_root",
+        "class": "phishing",
+        "samples": 2194,
+        "unique_domains": 1351
+      },
+      {
+        "subgroup": "https",
+        "class": "legitimate",
+        "samples": 1156,
+        "unique_domains": 867
+      },
+      {
+        "subgroup": "https",
+        "class": "phishing",
+        "samples": 535,
+        "unique_domains": 396
+      },
+      {
+        "subgroup": "non_https",
+        "class": "legitimate",
+        "samples": 1465,
+        "unique_domains": 1146
+      },
+      {
+        "subgroup": "non_https",
+        "class": "phishing",
+        "samples": 1917,
+        "unique_domains": 1198
+      },
+      {
+        "subgroup": "https_root",
+        "class": "legitimate",
+        "samples": 596,
+        "unique_domains": 563
+      },
+      {
+        "subgroup": "https_root",
+        "class": "phishing",
+        "samples": 65,
+        "unique_domains": 58
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "legitimate",
+        "samples": 560,
+        "unique_domains": 308
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "phishing",
+        "samples": 470,
+        "unique_domains": 345
+      },
+      {
+        "subgroup": "http_root",
+        "class": "legitimate",
+        "samples": 487,
+        "unique_domains": 479
+      },
+      {
+        "subgroup": "http_root",
+        "class": "phishing",
+        "samples": 193,
+        "unique_domains": 162
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "legitimate",
+        "samples": 978,
+        "unique_domains": 670
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "phishing",
+        "samples": 1724,
+        "unique_domains": 1051
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "legitimate",
+        "samples": 0,
+        "unique_domains": 0
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "phishing",
+        "samples": 0,
+        "unique_domains": 0
+      }
+    ]
+  },
+  "validation": {
+    "samples": 1692,
+    "legitimate": 874,
+    "phishing": 818,
+    "unique_domains": 1164,
+    "structure": [
+      {
+        "subgroup": "all",
+        "class": "legitimate",
+        "samples": 874,
+        "unique_domains": 653
+      },
+      {
+        "subgroup": "all",
+        "class": "phishing",
+        "samples": 818,
+        "unique_domains": 511
+      },
+      {
+        "subgroup": "root",
+        "class": "legitimate",
+        "samples": 343,
+        "unique_domains": 343
+      },
+      {
+        "subgroup": "root",
+        "class": "phishing",
+        "samples": 123,
+        "unique_domains": 78
+      },
+      {
+        "subgroup": "non_root",
+        "class": "legitimate",
+        "samples": 531,
+        "unique_domains": 313
+      },
+      {
+        "subgroup": "non_root",
+        "class": "phishing",
+        "samples": 695,
+        "unique_domains": 442
+      },
+      {
+        "subgroup": "https",
+        "class": "legitimate",
+        "samples": 490,
+        "unique_domains": 299
+      },
+      {
+        "subgroup": "https",
+        "class": "phishing",
+        "samples": 208,
+        "unique_domains": 149
+      },
+      {
+        "subgroup": "non_https",
+        "class": "legitimate",
+        "samples": 384,
+        "unique_domains": 355
+      },
+      {
+        "subgroup": "non_https",
+        "class": "phishing",
+        "samples": 610,
+        "unique_domains": 381
+      },
+      {
+        "subgroup": "https_root",
+        "class": "legitimate",
+        "samples": 189,
+        "unique_domains": 189
+      },
+      {
+        "subgroup": "https_root",
+        "class": "phishing",
+        "samples": 33,
+        "unique_domains": 22
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "legitimate",
+        "samples": 301,
+        "unique_domains": 110
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "phishing",
+        "samples": 175,
+        "unique_domains": 129
+      },
+      {
+        "subgroup": "http_root",
+        "class": "legitimate",
+        "samples": 154,
+        "unique_domains": 154
+      },
+      {
+        "subgroup": "http_root",
+        "class": "phishing",
+        "samples": 90,
+        "unique_domains": 61
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "legitimate",
+        "samples": 230,
+        "unique_domains": 203
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "phishing",
+        "samples": 520,
+        "unique_domains": 326
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "legitimate",
+        "samples": 0,
+        "unique_domains": 0
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "phishing",
+        "samples": 0,
+        "unique_domains": 0
+      }
+    ]
+  },
+  "test": {
+    "samples": 1691,
+    "legitimate": 874,
+    "phishing": 817,
+    "unique_domains": 1091,
+    "structure": [
+      {
+        "subgroup": "all",
+        "class": "legitimate",
+        "samples": 874,
+        "unique_domains": 669
+      },
+      {
+        "subgroup": "all",
+        "class": "phishing",
+        "samples": 817,
+        "unique_domains": 422
+      },
+      {
+        "subgroup": "root",
+        "class": "legitimate",
+        "samples": 361,
+        "unique_domains": 361
+      },
+      {
+        "subgroup": "root",
+        "class": "phishing",
+        "samples": 62,
+        "unique_domains": 58
+      },
+      {
+        "subgroup": "non_root",
+        "class": "legitimate",
+        "samples": 513,
+        "unique_domains": 313
+      },
+      {
+        "subgroup": "non_root",
+        "class": "phishing",
+        "samples": 755,
+        "unique_domains": 367
+      },
+      {
+        "subgroup": "https",
+        "class": "legitimate",
+        "samples": 373,
+        "unique_domains": 298
+      },
+      {
+        "subgroup": "https",
+        "class": "phishing",
+        "samples": 318,
+        "unique_domains": 117
+      },
+      {
+        "subgroup": "non_https",
+        "class": "legitimate",
+        "samples": 501,
+        "unique_domains": 373
+      },
+      {
+        "subgroup": "non_https",
+        "class": "phishing",
+        "samples": 499,
+        "unique_domains": 309
+      },
+      {
+        "subgroup": "https_root",
+        "class": "legitimate",
+        "samples": 204,
+        "unique_domains": 204
+      },
+      {
+        "subgroup": "https_root",
+        "class": "phishing",
+        "samples": 15,
+        "unique_domains": 13
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "legitimate",
+        "samples": 169,
+        "unique_domains": 95
+      },
+      {
+        "subgroup": "https_non_root",
+        "class": "phishing",
+        "samples": 303,
+        "unique_domains": 107
+      },
+      {
+        "subgroup": "http_root",
+        "class": "legitimate",
+        "samples": 157,
+        "unique_domains": 157
+      },
+      {
+        "subgroup": "http_root",
+        "class": "phishing",
+        "samples": 47,
+        "unique_domains": 46
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "legitimate",
+        "samples": 344,
+        "unique_domains": 219
+      },
+      {
+        "subgroup": "http_non_root",
+        "class": "phishing",
+        "samples": 452,
+        "unique_domains": 263
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "legitimate",
+        "samples": 0,
+        "unique_domains": 0
+      },
+      {
+        "subgroup": "missing_explicit_scheme",
+        "class": "phishing",
+        "samples": 0,
+        "unique_domains": 0
+      }
+    ]
+  }
+}

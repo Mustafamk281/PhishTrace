@@ -1,0 +1,86 @@
+{
+  "dataset": "LegitPhish.csv",
+  "dataset_sha256": "8685e7901c3b4e73eb43c106cb166cc932dd14f76960a032c713c2c32f09dbcd",
+  "original_records": 101219,
+  "invalid_basic_records": 1,
+  "raw_duplicates": 346,
+  "invalid_url_syntax": 984,
+  "conflicting_rows": 0,
+  "normalized_duplicates": 4,
+  "cleaned_records": 99884,
+  "exact_url_overlap": 36944,
+  "overlapping_domain_records": 38040,
+  "domain_independent_records": 61844,
+  "full_dataset_structure": [
+    {
+      "class": "legitimate",
+      "samples": 37376,
+      "unique_domains": 36556,
+      "root_urls": 36980,
+      "non_root_urls": 396,
+      "https_urls": 37373,
+      "non_https_urls": 3,
+      "https_root": 36979,
+      "https_non_root": 394,
+      "non_https_root": 1,
+      "non_https_non_root": 2,
+      "non_root_domains": 135,
+      "non_root_fraction": 0.010595034246575343,
+      "https_fraction": 0.999919734589041
+    },
+    {
+      "class": "phishing",
+      "samples": 62508,
+      "unique_domains": 25757,
+      "root_urls": 311,
+      "non_root_urls": 62197,
+      "https_urls": 3501,
+      "non_https_urls": 59007,
+      "https_root": 88,
+      "https_non_root": 3413,
+      "non_https_root": 223,
+      "non_https_non_root": 58784,
+      "non_root_domains": 25655,
+      "non_root_fraction": 0.9950246368464837,
+      "https_fraction": 0.05600883086964868
+    }
+  ],
+  "independent_dataset_structure": [
+    {
+      "class": "legitimate",
+      "samples": 275,
+      "unique_domains": 120,
+      "root_urls": 28,
+      "non_root_urls": 247,
+      "https_urls": 272,
+      "non_https_urls": 3,
+      "https_root": 27,
+      "https_non_root": 245,
+      "non_https_root": 1,
+      "non_https_non_root": 2,
+      "non_root_domains": 95,
+      "non_root_fraction": 0.8981818181818182,
+      "https_fraction": 0.9890909090909091
+    },
+    {
+      "class": "phishing",
+      "samples": 61569,
+      "unique_domains": 25676,
+      "root_urls": 94,
+      "non_root_urls": 61475,
+      "https_urls": 3159,
+      "non_https_urls": 58410,
+      "https_root": 23,
+      "https_non_root": 3136,
+      "non_https_root": 71,
+      "non_https_non_root": 58339,
+      "non_root_domains": 25594,
+      "non_root_fraction": 0.9984732576458932,
+      "https_fraction": 0.051308288261950004
+    }
+  ],
+  "original_validation_support": {
+    "https_root_legitimate": 20138,
+    "https_root_phishing": 6250
+  }
+}

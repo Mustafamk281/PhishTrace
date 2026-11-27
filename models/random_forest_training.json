@@ -1,0 +1,12 @@
+{
+  "signature": {
+    "dataset_sha256": "d59ed49cce3de2f35a781565989840ab32e59a9b1c627f5edcc3c3753056decb",
+    "feature_version": "1.0.0",
+    "sklearn_version": "1.9.1",
+    "seed": 42,
+    "estimator": "RandomForestClassifier(max_depth=18, min_samples_leaf=3, n_jobs=2,\n                       random_state=42)"
+  },
+  "training_seconds": 11.142466900000727,
+  "model_sha256": "f5bc41bab985b024b3454db8edcb5b2649d7afe5151b92cd0c09778875c41a92",
+  "size_mb": 3.2585582733154297
+}

@@ -1,0 +1,274 @@
+{
+  "dataset": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "processed_sha256": "d59ed49cce3de2f35a781565989840ab32e59a9b1c627f5edcc3c3753056decb",
+  "original_rows": 235795,
+  "invalid_basic_rows": 0,
+  "raw_duplicates_removed": 425,
+  "invalid_url_syntax": 5,
+  "normalized_conflicting_urls": 1,
+  "normalized_conflicting_rows": 2,
+  "normalized_duplicates_removed": 472,
+  "final_rows": 234891,
+  "feature_version": "1.0.0",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "hostname_labels",
+    "subdomain_count",
+    "tld_length",
+    "hostname_hyphens",
+    "hostname_digit_ratio",
+    "url_digit_ratio",
+    "url_letter_ratio",
+    "url_special_ratio",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "query_parameter_count",
+    "equals_count",
+    "ampersand_count",
+    "percent_encoded_count",
+    "has_https",
+    "has_explicit_scheme",
+    "is_ip_address",
+    "has_userinfo",
+    "has_explicit_port",
+    "has_punycode",
+    "is_shortener",
+    "has_suspicious_tld",
+    "suspicious_keyword_count",
+    "path_depth",
+    "url_entropy",
+    "hostname_entropy"
+  ],
+  "feature_count": 32,
+  "feature_source_sha256": "fbfb78b50b6e276099b59b91ffe29896abe90581173abc47341cf61f6ccb2dc3",
+  "tldextract_version": "5.4.0",
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "seed": 42,
+  "split_method": "registrable_domain_grouped",
+  "domain_overlap": 0,
+  "url_hash_overlap": 0,
+  "partitions": {
+    "train": {
+      "samples": 165071,
+      "legitimate": 94635,
+      "phishing": 70436,
+      "phishing_fraction": 0.42670123764925394,
+      "unique_domains": 122854
+    },
+    "validation": {
+      "samples": 36314,
+      "legitimate": 20138,
+      "phishing": 16176,
+      "phishing_fraction": 0.44544803656991794,
+      "unique_domains": 26326
+    },
+    "test": {
+      "samples": 33506,
+      "legitimate": 20076,
+      "phishing": 13430,
+      "phishing_fraction": 0.40082373306273505,
+      "unique_domains": 26327
+    }
+  },
+  "rule_baseline": {
+    "threshold": 30,
+    "type": "adapted_url_only_rules",
+    "configuration": {
+      "thresholds": {
+        "suspicious": 30,
+        "phishing": 60
+      },
+      "rules": {
+        "AUTH-SPF-FAIL": {
+          "enabled": true,
+          "weight": 20
+        },
+        "AUTH-SPF-SOFTFAIL": {
+          "enabled": true,
+          "weight": 10
+        },
+        "AUTH-DKIM-FAIL": {
+          "enabled": true,
+          "weight": 20
+        },
+        "AUTH-DKIM-NONE": {
+          "enabled": true,
+          "weight": 5
+        },
+        "AUTH-DMARC-FAIL": {
+          "enabled": true,
+          "weight": 25
+        },
+        "AUTH-MISSING": {
+          "enabled": true,
+          "weight": 10
+        },
+        "HDR-REPLYTO-MISMATCH": {
+          "enabled": true,
+          "weight": 15
+        },
+        "HDR-RETURNPATH-MISMATCH": {
+          "enabled": true,
+          "weight": 10
+        },
+        "HDR-DISPLAYNAME-SPOOF": {
+          "enabled": true,
+          "weight": 20
+        },
+        "HDR-LOOKALIKE-SENDER": {
+          "enabled": true,
+          "weight": 30
+        },
+        "HDR-MIXED-SCRIPT": {
+          "enabled": true,
+          "weight": 20
+        },
+        "HDR-MALFORMED": {
+          "enabled": true,
+          "weight": 10
+        },
+        "HDR-DATE-INVALID": {
+          "enabled": true,
+          "weight": 5
+        },
+        "HDR-MSGID-DUPLICATE": {
+          "enabled": true,
+          "weight": 5
+        },
+        "HDR-ENCODED": {
+          "enabled": true,
+          "weight": 0
+        },
+        "TL-NO-RECEIVED": {
+          "enabled": true,
+          "weight": 10
+        },
+        "TL-CLOCK-ANOMALY": {
+          "enabled": true,
+          "weight": 10
+        },
+        "TL-LONG-DELAY": {
+          "enabled": true,
+          "weight": 5
+        },
+        "URL-TEXT-HREF-MISMATCH": {
+          "enabled": true,
+          "weight": 30
+        },
+        "URL-IP-HOST": {
+          "enabled": true,
+          "weight": 20
+        },
+        "URL-PUNYCODE": {
+          "enabled": true,
+          "weight": 15
+        },
+        "URL-LOOKALIKE": {
+          "enabled": true,
+          "weight": 30
+        },
+        "URL-SHORTENER": {
+          "enabled": true,
+          "weight": 10
+        },
+        "URL-AT-SIGN": {
+          "enabled": true,
+          "weight": 20
+        },
+        "URL-MANY-SUBDOMAINS": {
+          "enabled": true,
+          "weight": 10
+        },
+        "URL-NO-HTTPS": {
+          "enabled": true,
+          "weight": 5
+        },
+        "URL-SUSPICIOUS-TLD": {
+          "enabled": true,
+          "weight": 5
+        },
+        "ATT-DOUBLE-EXT": {
+          "enabled": true,
+          "weight": 30
+        },
+        "ATT-RISKY-EXT": {
+          "enabled": true,
+          "weight": 25
+        },
+        "ATT-MACRO": {
+          "enabled": true,
+          "weight": 20
+        },
+        "ATT-TYPE-MISMATCH": {
+          "enabled": true,
+          "weight": 15
+        },
+        "ATT-HTML": {
+          "enabled": true,
+          "weight": 10
+        },
+        "CNT-URGENCY": {
+          "enabled": true,
+          "weight": 5
+        }
+      },
+      "protected_domains": [
+        "securebank.example",
+        "unimail.example",
+        "paypal.com",
+        "microsoft.com",
+        "google.com",
+        "apple.com",
+        "amazon.com"
+      ],
+      "url_shorteners": [
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "goo.gl",
+        "ow.ly",
+        "is.gd",
+        "buff.ly",
+        "cutt.ly",
+        "rebrand.ly",
+        "shorturl.at",
+        "tiny.cc"
+      ],
+      "suspicious_tlds": [
+        "zip",
+        "mov",
+        "xyz",
+        "top",
+        "click",
+        "country",
+        "gq",
+        "tk",
+        "ml",
+        "work"
+      ],
+      "urgency_phrases": [
+        "verify your account",
+        "account will be suspended",
+        "urgent action required",
+        "confirm your password",
+        "within 24 hours",
+        "unusual sign-in activity",
+        "update your payment",
+        "your account has been locked"
+      ],
+      "max_subdomains": 4,
+      "max_hop_delay_seconds": 3600,
+      "clock_skew_tolerance_seconds": 120
+    }
+  },
+  "elapsed_seconds": 64.26
+}

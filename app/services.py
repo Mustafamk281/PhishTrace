@@ -92,7 +92,7 @@ class Service:
                 created[role] = pw
             cred_file = self.settings.data_dir / "FIRST_RUN_CREDENTIALS.txt"
             cred_file.write_text(
-                "MailForensics first-run accounts (change these passwords at first login, then delete this file)\n"
+                "PhishTrace first-run accounts (change these passwords at first login, then delete this file)\n"
                 + "".join(f"{r:8s} username={r:8s} password={p}\n" for r, p in created.items()),
                 encoding="utf-8")
             try:

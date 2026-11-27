@@ -1,0 +1,243 @@
+{
+  "model_version": "f5bc41bab985",
+  "threshold": 0.4039313116942395,
+  "training_structure": {
+    "legitimate": {
+      "samples": 94635,
+      "root_url_fraction": 1.0,
+      "url_length": {
+        "count": 94635,
+        "min": 17.0,
+        "p25": 25.0,
+        "median": 28.0,
+        "mean": 28.239763301104244,
+        "p75": 31.0,
+        "max": 59.0
+      },
+      "path_length": {
+        "count": 94635,
+        "min": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "p75": 1.0,
+        "max": 1.0
+      },
+      "query_length": {
+        "count": 94635,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 0.0,
+        "p75": 0.0,
+        "max": 0.0
+      },
+      "hostname_entropy": {
+        "count": 94635,
+        "min": 1.760964035987854,
+        "p25": 3.1820058822631836,
+        "median": 3.4251184463500977,
+        "mean": 3.376378706306866,
+        "p75": 3.594465732574463,
+        "max": 4.300554275512695
+      },
+      "https_fraction": 1.0
+    },
+    "phishing": {
+      "samples": 70436,
+      "root_url_fraction": 0.7114827644954285,
+      "url_length": {
+        "count": 70436,
+        "min": 15.0,
+        "p25": 27.0,
+        "median": 34.0,
+        "mean": 47.047092395933895,
+        "p75": 49.0,
+        "max": 5795.0
+      },
+      "path_length": {
+        "count": 70436,
+        "min": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "mean": 9.642157419501391,
+        "p75": 7.0,
+        "max": 4248.0
+      },
+      "query_length": {
+        "count": 70436,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "mean": 5.257169629166904,
+        "p75": 0.0,
+        "max": 3391.0
+      },
+      "hostname_entropy": {
+        "count": 70436,
+        "min": 0.7219281196594238,
+        "p25": 3.308695077896118,
+        "median": 3.605388641357422,
+        "mean": 3.588064475259286,
+        "p75": 3.902174711227417,
+        "max": 4.953843593597412
+      },
+      "https_fraction": 0.49148163199424744
+    }
+  },
+  "validation_subgroups": {
+    "all_urls": {
+      "samples": 36314,
+      "legitimate": 20138,
+      "phishing": 16176,
+      "accuracy": 0.9606763231811423,
+      "precision": 0.9802031779109143,
+      "recall": 0.9305143422354105,
+      "f1": 0.9547126728402893,
+      "false_positive_rate": 0.01509583871288112,
+      "tp": 15052,
+      "tn": 19834,
+      "fp": 304,
+      "fn": 1124
+    },
+    "root_urls": {
+      "samples": 32567,
+      "legitimate": 20138,
+      "phishing": 12429,
+      "accuracy": 0.9561519329382504,
+      "precision": 0.9738134206219312,
+      "recall": 0.9095663367929842,
+      "f1": 0.9405940594059405,
+      "false_positive_rate": 0.01509583871288112,
+      "tp": 11305,
+      "tn": 19834,
+      "fp": 304,
+      "fn": 1124
+    },
+    "non_root_urls": {
+      "samples": 3747,
+      "legitimate": 0,
+      "phishing": 3747,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "tp": 3747,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    "short_urls": {
+      "samples": 19252,
+      "legitimate": 14131,
+      "phishing": 5121,
+      "accuracy": 0.9892478703511324,
+      "precision": 0.9785742111414102,
+      "recall": 0.9810583870337825,
+      "f1": 0.9798147245246221,
+      "false_positive_rate": 0.007784304012454887,
+      "tp": 5024,
+      "tn": 14021,
+      "fp": 110,
+      "fn": 97
+    },
+    "longer_urls": {
+      "samples": 17062,
+      "legitimate": 6007,
+      "phishing": 11055,
+      "accuracy": 0.9284374633688899,
+      "precision": 0.9810213265505772,
+      "recall": 0.9071008593396653,
+      "f1": 0.9426140903322837,
+      "false_positive_rate": 0.03229565506908607,
+      "tp": 10028,
+      "tn": 5813,
+      "fp": 194,
+      "fn": 1027
+    },
+    "https": {
+      "samples": 28841,
+      "legitimate": 20138,
+      "phishing": 8703,
+      "accuracy": 0.9504871537047953,
+      "precision": 0.961436001522263,
+      "recall": 0.8708491324830518,
+      "f1": 0.9139032919329555,
+      "false_positive_rate": 0.01509583871288112,
+      "tp": 7579,
+      "tn": 19834,
+      "fp": 304,
+      "fn": 1124
+    },
+    "non_https": {
+      "samples": 7473,
+      "legitimate": 0,
+      "phishing": 7473,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "tp": 7473,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "synthetic_groups": {
+    "legit_reserved": {
+      "urls": 37,
+      "flagged": 37,
+      "scores": {
+        "count": 37,
+        "min": 0.9725055374276518,
+        "p25": 0.9900370644922164,
+        "median": 0.9973535428677701,
+        "mean": 0.9927008385001775,
+        "p75": 0.9978798586572438,
+        "max": 1.0
+      }
+    },
+    "legit_other": {
+      "urls": 1,
+      "flagged": 1,
+      "scores": {
+        "count": 1,
+        "min": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "p75": 1.0,
+        "max": 1.0
+      }
+    },
+    "phishing_reserved": {
+      "urls": 32,
+      "flagged": 32,
+      "scores": {
+        "count": 32,
+        "min": 0.9536452380952383,
+        "p25": 0.9763070526695528,
+        "median": 0.9902236842105263,
+        "mean": 0.9841711572953099,
+        "p75": 0.9977777777777778,
+        "max": 1.0
+      }
+    },
+    "phishing_other": {
+      "urls": 9,
+      "flagged": 9,
+      "scores": {
+        "count": 9,
+        "min": 0.9687542505803374,
+        "p25": 1.0,
+        "median": 1.0,
+        "mean": 0.996528250064482,
+        "p75": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "note": "Synthetic records inherit email labels. These are diagnostic observations, not independently labelled URL measurements."
+}

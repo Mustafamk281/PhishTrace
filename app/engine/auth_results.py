@@ -1,9 +1,10 @@
 """FR-3 SPF / DKIM / DMARC result parsing plus sender-identity (impersonation) checks.
 
-We *parse* the verdicts that the receiving mail server already recorded; we do not perform
-live DNS lookups (out of scope: no external network access). Only the top-most
-Authentication-Results header is trusted, because it is added by the final receiving server;
-lower copies could have been injected by the sender and are reported as untrusted.
+We parse recorded authentication claims from uploaded email evidence.
+No live DNS lookups or cryptographic signature verification are performed.
+The top-most Authentication-Results header is selected for analysis,
+but its authenticity is not independently established.
+All recorded authentication headers may have been fabricated.
 """
 from __future__ import annotations
 
@@ -56,22 +57,22 @@ def analyze_authentication(msg: EmailMessage, config: dict) -> tuple[dict, list[
     ev_ar = f"Authentication-Results: {ar_headers[0][:200]}" if ar_headers else "no Authentication-Results header"
     if not ar_headers and not received_spf:
         findings.append(finding("AUTH-MISSING",
-                                "No receiving server recorded SPF/DKIM/DMARC results, so the sender cannot be verified.",
+                                "No supported authentication result headers were found. The sender's authenticity remains unverified.",
                                 "Authentication-Results and Received-SPF headers absent"))
     if results["spf"] in ("fail", "permerror"):
         findings.append(finding("AUTH-SPF-FAIL",
-                                "The sending server's IP is NOT authorised by the domain's SPF record.", ev_ar))
+                                "The recorded SPF result indicates a failure or permanent error. The result has not been independently verified.", ev_ar))
     elif results["spf"] in ("softfail", "neutral"):
         findings.append(finding("AUTH-SPF-SOFTFAIL",
-                                f"SPF returned '{results['spf']}': the domain does not vouch for this server.", ev_ar))
+                                f"The recorded SPF result is '{results['spf']}'. This is an unverified authentication claim.", ev_ar))
     if results["dkim"] in ("fail", "permerror"):
         findings.append(finding("AUTH-DKIM-FAIL",
-                                "The DKIM signature does not verify: the message was altered or the signature is forged.", ev_ar))
+                                "The recorded DKIM result indicates a failure or permanent error. This does not independently establish message alteration or signature forgery.", ev_ar))
     elif results["dkim"] == "none" and (ar_headers or received_spf):
-        findings.append(finding("AUTH-DKIM-NONE", "The message was not DKIM-signed.", ev_ar))
+        findings.append(finding("AUTH-DKIM-NONE", "No successful DKIM result is recorded and the selected result is none. The presence and validity of a DKIM signature have not been independently verified.", ev_ar))
     if results["dmarc"] in ("fail", "permerror"):
         findings.append(finding("AUTH-DMARC-FAIL",
-                                "DMARC failed: the visible From domain is not aligned with an authenticated SPF/DKIM domain.",
+                                "The recorded DMARC result indicates a failure or permanent error. Domain alignment has not been independently verified.",
                                 ev_ar))
 
     # ---------------------------------------------------------- sender identity

@@ -14,7 +14,7 @@ Positive = verdict *suspicious* or *phishing* (default ruleset v1, thresholds 30
 | Recall (detection rate) | 94.59% |
 | False-positive rate | 2.70% |
 | False-negative rate | 5.41% |
-| Decision latency mean / p50 / p95 / max (ms) | 4.94 / 4.17 / 7.76 / 9.83 |
+| Decision latency mean / p50 / p95 / max (ms) | 4.1 / 3.64 / 6.21 / 11.68 |
 | Rule coverage | 90.9% (30/33 rules fired at least once) |
 
 If only the *phishing* verdict counts as positive: recall 89.19%, FP 0, FN 4.

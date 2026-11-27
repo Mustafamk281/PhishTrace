@@ -1,4 +1,4 @@
-/* MailForensics — forensic console styling. No external fonts or CDNs (CSP: self only). */
+/* PhishTrace — forensic console styling. No external fonts or CDNs (CSP: self only). */
 :root {
   --bg: #f4f5f7; --panel: #ffffff; --ink: #16191f; --muted: #5d6573; --line: #dde1e7;
   --accent: #1f4e8c; --accent-ink: #ffffff; --top: #12161d; --top-ink: #e8ebf0;

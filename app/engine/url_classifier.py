@@ -25,7 +25,12 @@ from .url_features import (
 )
 
 from .urls import extract_links
-from .ml_scope import SCOPE_VERSION, scope_reasons
+from .deployed_model import (
+    ADVISORY_SCOPE_VERSION as SCOPE_VERSION,
+    POLICY_VERSION,
+    load_deployed_model as load_model,
+    build_hybrid,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,7 +39,7 @@ MODEL_DIR = ROOT / "models"
 LOGGER = logging.getLogger(__name__)
 
 MAX_EXPLANATIONS = 10
-POLICY_VERSION = "2.0.0"
+# Deployment policy version is imported above.
 
 
 def sha256_bytes(data):
@@ -42,7 +47,7 @@ def sha256_bytes(data):
 
 
 @lru_cache(maxsize=1)
-def load_model():
+def load_original_model():
     """Load only the locally trained, trusted model artifact."""
 
     metadata = json.loads(
@@ -312,10 +317,7 @@ def analyze_ml(plain, html, max_urls=500):
 
             canonical, domain, features = inspect_url(raw)
 
-            reasons = scope_reasons(
-                domain,
-                features
-            )
+            reasons = ["advisory_only_policy"]
 
         except (ValueError, UnicodeError):
 
@@ -505,7 +507,7 @@ def analyze_ml(plain, html, max_urls=500):
     return finish()
 
 
-def build_hybrid(rule_verdict, ml):
+def build_hybrid_v2(rule_verdict, ml):
     """Preserve forensic findings and use applicable ML evidence."""
 
     status = ml["status"]
@@ -642,7 +644,7 @@ def build_hybrid(rule_verdict, ml):
 
     return {
 
-        "policy_version": POLICY_VERSION,
+        "policy_version": "2.0.0",
 
         "verdict": verdict,
 

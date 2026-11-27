@@ -439,7 +439,7 @@ def main():
 
             "ml_eligible_subset":
                 "ML classification on emails with at least "
-                "one structurally eligible scored URL"
+                "one URL eligible for automatic escalation"
         },
 
         "total_emails": len(rows),
@@ -615,7 +615,7 @@ def main():
     )
 
     print(
-        "Applicable ML email coverage:",
+        "ML automatic-escalation email coverage:",
         len(eligible),
         "/",
         len(rows)
@@ -627,12 +627,12 @@ def main():
     )
 
     print(
-        "Applicable ML URLs:",
+        "Escalation-eligible ML URLs:",
         summary["ml_eligible_url_count"]
     )
 
     print(
-        "Outside-scope URLs:",
+        "URLs excluded from automatic escalation:",
         summary["ml_outside_scope_url_count"]
     )
 
@@ -647,7 +647,7 @@ def main():
     )
 
     print(
-        "Applicable ML warning emails:",
+        "Escalation-eligible ML warning emails:",
         summary["eligible_ml_warning_emails"]
     )
 
@@ -672,7 +672,7 @@ def main():
     )
 
     print(
-        "Disagreements:",
+        "Rule/ML signal differences:",
         summary["disagreements"]
     )
 

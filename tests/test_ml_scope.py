@@ -7,7 +7,7 @@ from app.engine.url_features import inspect_url
 
 from app.engine.url_classifier import (
     analyze_ml,
-    build_hybrid
+    build_hybrid_v2 as build_hybrid
 )
 
 
@@ -79,7 +79,7 @@ def test_unsupported_prediction_retained():
     )
 
     assert (
-        "non_root_url"
+        "advisory_only_policy"
         in prediction["scope_reasons"]
     )
 

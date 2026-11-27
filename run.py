@@ -1,4 +1,4 @@
-"""Start MailForensics locally:  python run.py   then open http://127.0.0.1:8000"""
+"""Start PhishTrace locally:  python run.py   then open http://127.0.0.1:8000"""
 import os
 
 import uvicorn

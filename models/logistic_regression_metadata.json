@@ -1,0 +1,181 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "8147f417f598",
+  "artifact": "logistic_regression.joblib",
+  "model_sha256": "8147f417f598c7808a7ca30d8660e3b9ca087b01675de67459e73535cf5e32e2",
+  "feature_version": "1.0.0",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "hostname_labels",
+    "subdomain_count",
+    "tld_length",
+    "hostname_hyphens",
+    "hostname_digit_ratio",
+    "url_digit_ratio",
+    "url_letter_ratio",
+    "url_special_ratio",
+    "dot_count",
+    "hyphen_count",
+    "slash_count",
+    "query_parameter_count",
+    "equals_count",
+    "ampersand_count",
+    "percent_encoded_count",
+    "has_https",
+    "has_explicit_scheme",
+    "is_ip_address",
+    "has_userinfo",
+    "has_explicit_port",
+    "has_punycode",
+    "is_shortener",
+    "has_suspicious_tld",
+    "suspicious_keyword_count",
+    "path_depth",
+    "url_entropy",
+    "hostname_entropy"
+  ],
+  "threshold": 0.25374558568000793,
+  "training_feature_medians": [
+    29.0,
+    20.0,
+    1.0,
+    0.0,
+    0.0,
+    3.0,
+    1.0,
+    3.0,
+    0.0,
+    0.0,
+    0.0,
+    0.7692307829856873,
+    0.2142857164144516,
+    2.0,
+    0.0,
+    3.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.913799524307251,
+    3.463280439376831
+  ],
+  "sklearn_version": "1.9.1",
+  "dataset_sha256": "d59ed49cce3de2f35a781565989840ab32e59a9b1c627f5edcc3c3753056decb",
+  "positive_class": 1,
+  "label_mapping": {
+    "0": "legitimate",
+    "1": "phishing"
+  },
+  "training_seconds": 0.8384899000011501,
+  "size_mb": 0.0016431808471679688,
+  "validation": {
+    "samples": 36314,
+    "threshold": 0.25374558568000793,
+    "accuracy": 0.9530484110811257,
+    "precision": 0.9553206217355736,
+    "recall": 0.9384891196834817,
+    "f1": 0.9468300745314497,
+    "roc_auc": 0.9872202248353816,
+    "average_precision": 0.9877103882086915,
+    "false_positive_rate": 0.035256728572847354,
+    "false_negative_rate": 0.0615108803165183,
+    "specificity": 0.9647432714271527,
+    "tp": 15181,
+    "tn": 19428,
+    "fp": 710,
+    "fn": 995,
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.9512804191352886,
+        "recall": 0.9647432714271527,
+        "f1-score": 0.957964547225167,
+        "support": 20138.0
+      },
+      "phishing": {
+        "precision": 0.9553206217355736,
+        "recall": 0.9384891196834817,
+        "f1-score": 0.9468300745314497,
+        "support": 16176.0
+      },
+      "accuracy": 0.9530484110811257,
+      "macro avg": {
+        "precision": 0.9533005204354311,
+        "recall": 0.9516161955553172,
+        "f1-score": 0.9523973108783084,
+        "support": 36314.0
+      },
+      "weighted avg": {
+        "precision": 0.9530801194509304,
+        "recall": 0.9530484110811257,
+        "f1-score": 0.9530047182255094,
+        "support": 36314.0
+      }
+    }
+  },
+  "test": {
+    "samples": 33506,
+    "threshold": 0.25374558568000793,
+    "accuracy": 0.9628723213752761,
+    "precision": 0.9431917369799243,
+    "recall": 0.9655249441548771,
+    "f1": 0.9542276841563029,
+    "roc_auc": 0.9886657896567875,
+    "average_precision": 0.9895435668088307,
+    "false_positive_rate": 0.038902171747360034,
+    "false_negative_rate": 0.03447505584512286,
+    "specificity": 0.96109782825264,
+    "tp": 12967,
+    "tn": 19295,
+    "fp": 781,
+    "fn": 463,
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.976566454094544,
+        "recall": 0.96109782825264,
+        "f1-score": 0.9687703971481649,
+        "support": 20076.0
+      },
+      "phishing": {
+        "precision": 0.9431917369799243,
+        "recall": 0.9655249441548771,
+        "f1-score": 0.9542276841563029,
+        "support": 13430.0
+      },
+      "accuracy": 0.9628723213752761,
+      "macro avg": {
+        "precision": 0.9598790955372342,
+        "recall": 0.9633113862037586,
+        "f1-score": 0.9614990406522339,
+        "support": 33506.0
+      },
+      "weighted avg": {
+        "precision": 0.9631890753907494,
+        "recall": 0.9628723213752761,
+        "f1-score": 0.9629413326379068,
+        "support": 33506.0
+      }
+    }
+  },
+  "inference_latency": {
+    "single_url_samples": 128,
+    "mean_ms": 0.34528203129013946,
+    "p50_ms": 0.32670000018697465,
+    "p95_ms": 0.4374550001557509,
+    "max_ms": 0.6016000006638933,
+    "batch_urls_per_second": 8026927.313074656
+  }
+}

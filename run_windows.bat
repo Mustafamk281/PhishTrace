@@ -1,5 +1,5 @@
 @echo off
-REM MailForensics - one-click start for Windows
+REM PhishTrace - one-click start for Windows
 cd /d "%~dp0"
 if not exist .venv (
   echo Creating virtual environment...
@@ -9,6 +9,6 @@ if not exist .venv (
 ) else (
   call .venv\Scripts\activate
 )
-echo Starting MailForensics on http://127.0.0.1:8000
+echo Starting PhishTrace on http://127.0.0.1:8000
 python run.py
 pause

@@ -1,0 +1,12 @@
+{
+  "signature": {
+    "dataset_sha256": "d59ed49cce3de2f35a781565989840ab32e59a9b1c627f5edcc3c3753056decb",
+    "feature_version": "1.0.0",
+    "sklearn_version": "1.9.1",
+    "seed": 42,
+    "estimator": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('classifier',\n                 LogisticRegression(max_iter=1000, random_state=42))])"
+  },
+  "training_seconds": 0.8384899000011501,
+  "model_sha256": "8147f417f598c7808a7ca30d8660e3b9ca087b01675de67459e73535cf5e32e2",
+  "size_mb": 0.0016431808471679688
+}

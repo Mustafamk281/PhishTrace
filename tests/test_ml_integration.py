@@ -29,7 +29,7 @@ def test_model_loads_successfully():
 
     assert list(model.classes_) == [0, 1]
 
-    assert metadata["model_name"] == "random_forest"
+    assert metadata["model_name"] == "hannousse_random_forest"
 
     assert 0 < metadata["threshold"] < 1
 
@@ -218,6 +218,8 @@ def test_model_checksum_rejects_corruption(
 
     import json
 
+    load_model = url_classifier.load_original_model
+
     metadata = json.loads(
 
         (
@@ -341,7 +343,7 @@ def test_hybrid_policy(
         "outside_scope_urls": 0
     }
 
-    result = build_hybrid(
+    result = url_classifier.build_hybrid_v2(
         rule,
         ml
     )
@@ -386,7 +388,7 @@ def test_ml_persisted_in_case(client_for):
 
     assert "scope_version" in result["ml"]
 
-    assert result["hybrid"]["policy_version"] == "2.0.0"
+    assert result["hybrid"]["policy_version"] == "3.0.0"
 
     assert (
 
@@ -443,7 +445,7 @@ def test_ml_report_export(client_for):
 
     assert (
         report["hybrid_assessment"]["policy_version"]
-        == "2.0.0"
+        == "3.0.0"
     )
 
     assert (

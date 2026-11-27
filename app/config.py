@@ -8,7 +8,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-APP_NAME = "MailForensics"
+APP_NAME = "PhishTrace"
 ENGINE_VERSION = "1.0.0"
 BASE_DIR = Path(__file__).resolve().parent.parent
 

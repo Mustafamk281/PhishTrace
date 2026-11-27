@@ -1,10 +1,10 @@
 
 """FR-7: Self-verifying forensic reports in JSON and printable HTML.
 
-Email addresses are masked in selected fields.
-Flagged URLs are defanged. Raw message bodies and evidence
-files are not included. Reports retain evidence and report
-SHA-256 checksums.
+Reports apply best-effort privacy reduction.
+Flagged web URLs are exported as defanged hosts only.
+Recognizable secrets are redacted from exported text.
+Raw evidence remains unchanged. Reports are not anonymous.
 """
 
 from __future__ import annotations
@@ -14,7 +14,12 @@ import html
 import json
 
 from ..config import APP_NAME, ENGINE_VERSION
-from ..redact import defang_url, mask_email
+from ..redact import (
+    mask_email,
+    report_url,
+    redact_report_text,
+    REPORT_PRIVACY_VERSION
+)
 
 
 def _clean(value):
@@ -28,6 +33,56 @@ def _clean(value):
     if isinstance(value, dict):
         return {
             k: _clean(v)
+            for k, v in value.items()
+        }
+
+    return value
+
+
+def _privacy_clean(value, key=None):
+    """Create a privacy-reduced copy of report values."""
+
+    # Preserve structured integrity identifiers exactly.
+    # Free-form text is not covered by this exemption.
+
+    preserved_hex_fields = {
+        "sha256": 64,
+        "md5": 32,
+        "evidence_sha256": 64,
+        "model_sha256": 64,
+        "url_sha256": 64,
+        "message_id_hash": 64,
+        "message_id_sha256": 64,
+        "case_id": 32,
+        "analysis_id": 32,
+        "model_version": 12
+    }
+
+    if isinstance(value, str):
+
+        length = preserved_hex_fields.get(key)
+
+        if (
+            length is not None
+            and len(value) == length
+            and all(c in "0123456789abcdefABCDEF" for c in value)
+        ):
+
+            return value
+
+        return redact_report_text(value)
+
+    if isinstance(value, list):
+
+        return [
+            _privacy_clean(item)
+            for item in value
+        ]
+
+    if isinstance(value, dict):
+
+        return {
+            k: _privacy_clean(v, k)
             for k, v in value.items()
         }
 
@@ -69,7 +124,7 @@ def build_report(
 
     links = [
         {
-            "defanged_url": defang_url(l["href"]),
+            "defanged_url": report_url(l["href"]),
 
             "host": l["host"].replace(".", "[.]"),
 
@@ -85,7 +140,37 @@ def build_report(
 
         "report_type": f"{APP_NAME} case report",
 
-        "sanitised": True,
+        "sanitised": False,
+
+        "privacy": {
+
+            "version": REPORT_PRIVACY_VERSION,
+
+            "mode": "best_effort_partial_redaction",
+
+            "fully_anonymized": False,
+
+            "notice": (
+                "This report applies best-effort privacy reduction. "
+                "It is not anonymous and may retain sensitive "
+                "information in subjects, display names, domains, "
+                "filenames, headers or free-form text. "
+                "Review before external disclosure."
+            ),
+
+            "url_policy": (
+                "Structured web URLs retain only defanged "
+                "scheme and host. User information, ports, "
+                "paths, queries and fragments are omitted."
+            ),
+
+            "text_policy": (
+                "Recognizable secrets, web URLs, identification "
+                "numbers and email addresses are redacted."
+            ),
+
+            "raw_evidence_modified": False
+        },
 
         "case_id": case["id"],
 
@@ -238,18 +323,18 @@ def build_report(
         {"status": "not_performed"}
     )
 
-    report["authentication"]["trust_status"] = (
-        r["stages"]["authentication"].get(
-            "trust_status",
-            "unverified"
-        )
-    )
+    report["authentication"]["trust_status"] = "unverified"
 
     report["authentication"][
         "live_verification_performed"
     ] = False
 
-    # All fields must be finalized before hashing.
+    # Produce a separate privacy-reduced copy.
+    # Do not modify the stored analysis or evidence.
+
+    report = _privacy_clean(report)
+
+    # Calculate integrity checksum after privacy reduction.
     report["report_sha256"] = report_digest(report)
 
     return report
@@ -385,11 +470,11 @@ def render_html(report: dict) -> str:
 
         if eligible is True:
 
-            scope_label = "Within structural scope"
+            scope_label = "Eligible for automatic escalation"
 
         elif eligible is False:
 
-            scope_label = "Outside structural scope"
+            scope_label = "Not eligible for automatic escalation"
 
         else:
 
@@ -490,7 +575,11 @@ ul{{
 
 <body>
 
-<h1>{e(APP_NAME)} — Case Report (sanitised)</h1>
+<h1>{e(APP_NAME)} — Case Report (privacy-reduced)</h1>
+
+<p class=muted>
+{e(report.get('privacy', {}).get('notice', 'Privacy reduction is not guaranteed.'))}
+</p>
 
 <div class=muted>
 Case {e(report['case_id'])} ·
@@ -594,16 +683,16 @@ URLs analyzed:
 Raw high-risk URL predictions:
 {e(ml.get('high_risk_urls', 0))}<br>
 
-URLs eligible for hybrid assessment:
+URLs eligible for automatic escalation:
 {e(ml.get('eligible_urls', 'Not recorded'))}<br>
 
-URLs outside model scope:
+URLs excluded from automatic escalation:
 {e(ml.get('outside_scope_urls', 'Not recorded'))}<br>
 
-Eligible high-risk URLs:
+Escalation-eligible high-risk URLs:
 {e(ml.get('eligible_high_risk_urls', 'Not recorded'))}<br>
 
-Maximum applicable ML score:
+Maximum escalation-eligible ML score:
 {e(format_risk(ml.get('max_eligible_risk_score')))}<br>
 
 Skipped URLs:
@@ -636,9 +725,9 @@ Individual explanations generated:
 Model scores are not calibrated email-level phishing
 probabilities. Feature contributions are decision-path
 attributions, not causal explanations.
-Predictions outside the model's supported scope are
-diagnostic only and do not automatically alter the
-forensic verdict.
+Predictions not eligible for automatic escalation
+are advisory only. The recorded policy determines
+whether ML may change the forensic verdict.
 </p>
 
 <h2>Hybrid assessment</h2>
@@ -650,7 +739,7 @@ forensic verdict.
 <b>Policy version:</b>
 {e(hybrid.get('policy_version', 'Not recorded'))}<br>
 
-<b>Applicable rule/ML disagreement:</b>
+<b>Rule/ML signal difference:</b>
 {e(hybrid.get('disagreement', 'N/A'))}<br>
 
 <b>Raw ML warning:</b>
@@ -699,7 +788,7 @@ forensic verdict.
 
 </table>
 
-<h2>Flagged links (FR-4, defanged)</h2>
+<h2>Flagged links (FR-4, defanged hosts only)</h2>
 
 <ul>{links}</ul>
 
