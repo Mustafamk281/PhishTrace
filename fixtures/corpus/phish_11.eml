@@ -1,0 +1,29 @@
+Received: from host11.cheap.example (host11.cheap.example [203.0.113.21]) by
+ mx1.unimail.example with ESMTPS id 41679782; Tue, 20 Oct 2026 20:45:13 +0000
+Authentication-Results: mx1.unimail.example; spf=fail
+ smtp.mailfrom=secur3bank.example; dkim=none header.d=secur3bank.example;
+ dmarc=fail header.from=secur3bank.example
+From: Billing Team <alert@secur3bank.example>
+To: student@unimail.example
+Reply-To: collect11@dropbox-mail.example
+Subject: Your account has been locked #11
+Date: Tue, 20 Oct 2026 20:45:00 +0000
+Message-ID: <946802943943@secur3bank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-3679263334"
+
+--mf-boundary-0-3679263334
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Click the secure link.
+
+--mf-boundary-0-3679263334
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<a href=3D"https://secur3bank.example/verify">https://www.securebank.example/=
+verify</a>
+
+--mf-boundary-0-3679263334--

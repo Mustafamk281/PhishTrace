@@ -1,0 +1,25 @@
+From: Voicemail <noreply@voice-msg.example>
+To: student@unimail.example
+Subject: Voicemail received (0:42)
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <15060477247@voice-msg.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-0350671186"
+
+--mf-boundary-0-0350671186
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+You have a new voicemail. Open the attachment to listen.
+
+--mf-boundary-0-0350671186
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="voicemail_0042.html"
+MIME-Version: 1.0
+
+PCFkb2N0eXBlIGh0bWw+PGh0bWw+PGJvZHk+PGZvcm0gYWN0aW9uPSdodHRwczovL2NvbGxlY3Qu
+dm9pY2UtbXNnLmV4YW1wbGUvJz48aW5wdXQgbmFtZT0ncGFzc3dvcmQnPjwvZm9ybT48L2JvZHk+
+PC9odG1sPg==
+
+--mf-boundary-0-0350671186--

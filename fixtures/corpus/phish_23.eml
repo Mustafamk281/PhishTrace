@@ -1,0 +1,16 @@
+Received: from host23.cheap.example (host23.cheap.example [203.0.113.33]) by
+ mx1.unimail.example with ESMTPS id 03667069; Wed, 21 Oct 2026 08:45:07 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=micros0ft-support.example; dkim=fail
+ header.d=micros0ft-support.example; dmarc=fail
+ header.from=micros0ft-support.example
+From: IT Helpdesk <alert@micros0ft-support.example>
+To: student@unimail.example
+Subject: Verify your account #23
+Date: Wed, 21 Oct 2026 08:45:00 +0000
+Message-ID: <500975317051@micros0ft-support.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your account has been locked. Restore access: https://bit.ly/x23

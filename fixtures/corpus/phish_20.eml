@@ -1,0 +1,16 @@
+Received: from host20.cheap.example (host20.cheap.example [203.0.113.30]) by
+ mx1.unimail.example with ESMTPS id 78612169; Wed, 21 Oct 2026 05:45:55 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=account-check.example; dkim=fail
+ header.d=account-check.example; dmarc=fail header.from=account-check.example
+From: IT Helpdesk <alert@account-check.example>
+To: student@unimail.example
+Reply-To: collect20@dropbox-mail.example
+Subject: Verify your account #20
+Date: Wed, 21 Oct 2026 05:45:00 +0000
+Message-ID: <149891994324@account-check.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Verify your account within 24 hours: http://203.0.113.30/login

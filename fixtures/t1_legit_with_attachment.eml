@@ -1,0 +1,35 @@
+Return-Path: <ayesha.malik@unimail.example>
+Received: from smtp.unimail.example (smtp.unimail.example [192.0.2.40]) by
+ mx1.unimail.example with ESMTPS id 31437725; Tue, 20 Oct 2026 09:15:01 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=unimail.example; dkim=pass header.d=unimail.example; dmarc=pass
+ header.from=unimail.example
+From: Dr. Ayesha Malik <ayesha.malik@unimail.example>
+To: student@unimail.example
+Subject: Lab 5 handout attached
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <123056608225@unimail.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-8677248373"
+
+--mf-boundary-0-8677248373
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi class,
+
+Please find the Lab 5 handout attached. Submit on the portal: https://portal.=
+unimail.example/courses/is-lab
+
+Regards
+
+--mf-boundary-0-8677248373
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Lab5_handout.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJSBzeW50aGV0aWMgdGVzdCBwZGYKMSAwIG9iaiA8PCA+PiBlbmRvYmoKdHJhaWxl
+ciA8PCA+PgolJUVPRgo=
+
+--mf-boundary-0-8677248373--

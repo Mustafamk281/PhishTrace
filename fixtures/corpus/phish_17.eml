@@ -1,0 +1,30 @@
+Received: from host17.cheap.example (host17.cheap.example [203.0.113.27]) by
+ mx1.unimail.example with ESMTPS id 60016246; Wed, 21 Oct 2026 02:45:51 +0000
+Authentication-Results: mx1.unimail.example; spf=fail
+ smtp.mailfrom=paypa1-billing.example; dkim=none
+ header.d=paypa1-billing.example; dmarc=fail
+ header.from=paypa1-billing.example
+From: Billing Team <alert@paypa1-billing.example>
+To: student@unimail.example
+Reply-To: collect17@dropbox-mail.example
+Subject: Action required #17
+Date: Wed, 21 Oct 2026 02:45:00 +0000
+Message-ID: <13129112270@paypa1-billing.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-9034240786"
+
+--mf-boundary-0-9034240786
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+See attached invoice.
+
+--mf-boundary-0-9034240786
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice_17.pdf.exe"
+MIME-Version: 1.0
+
+TVogc3ludGhldGljIGhhcm1sZXNz
+
+--mf-boundary-0-9034240786--

@@ -1,0 +1,14 @@
+// Five-layer architecture required by the proposal. Render: dot -Tpng architecture.dot -o architecture.png
+digraph ARCH {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.35, pad=0.3,
+         label="MailForensics — Layered architecture", labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, width=8.5];
+  edge  [color="#555555", arrowsize=0.7];
+
+  L1 [fillcolor="#e8eef7", label="Layer 1 — Browser interface   (static/index.html, app.js, style.css)\nlogin · upload · case list + filters · evidence tabs · notes · history · admin rules/users/audit/integrity"];
+  L2 [fillcolor="#fff7e0", label="Layer 2 — API / service layer   (app/main.py, app/services.py, app/security.py, app/schemas.py, app/errors.py)\nauthentication · server-side RBAC · CSRF · rate limits · validation · business rules · stable error codes · audit calls"];
+  L3 [fillcolor="#fde8e8", label="Layer 3 — Security engine   (app/engine/*)\nupload.py (FR-1) · timeline.py (FR-2) · auth_results.py (FR-3) · urls.py (FR-4) · attachments.py (FR-5)\nrules.py · domains.py · pipeline.py (scoring) · report.py (FR-7) — pure, independently testable functions"];
+  L4 [fillcolor="#eef6ee", label="Layer 4 — Repository   (app/repository.py)\nSQLite (parameterised) · append-only hash-chained audit_events · versioned rule_config · content-addressed evidence files"];
+  L5 [fillcolor="#f0f0f0", label="Layer 5 — Test fixtures   (fixtures/*.eml, fixtures/corpus/, scripts/make_fixtures.py)\nsynthetic, reserved domains/IPs only · labelled evaluation corpus · pytest suite in tests/"];
+  L1 -> L2 -> L3; L2 -> L4; L3 -> L5 [style=dashed, label=" verified by", fontsize=9];
+}

@@ -1,0 +1,31 @@
+Received: from mail.xn--scurbnk-6fg4bd.example
+ (mail.xn--scurbnk-6fg4bd.example [203.0.113.90]) by mx1.unimail.example with
+ ESMTPS id 33856963; Tue, 20 Oct 2026 09:15:02 +0000
+Authentication-Results: mx1.unimail.example; spf=fail
+ smtp.mailfrom=xn--scurbnk-6fg4bd.example; dkim=none; dmarc=fail
+ header.from=xn--scurbnk-6fg4bd.example
+From: =?utf-8?b?U9C1Y3Vy0LVi0LBuaw==?= Security
+ <security@xn--scurbnk-6fg4bd.example>
+To: student@unimail.example
+Subject: =?UTF-8?B?VXJnZW50IGFjdGlvbiByZXF1aXJlZDogY29uZmlybSB5b3VyIHBhc3N3b3Jk?=
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <462472085201@xn--scurbnk-6fg4bd.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-7156263803"
+
+--mf-boundary-0-7156263803
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Confirm your password now.
+
+--mf-boundary-0-7156263803
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Urgent action required: confirm your password.</p><a href=3D"h=
+ttps://xn--scurbnk-6fg4bd.example/verify">&#115;&#101;&#99;&#117;&#114;&#101;=
+bank.example/verify</a></body></html>
+
+--mf-boundary-0-7156263803--

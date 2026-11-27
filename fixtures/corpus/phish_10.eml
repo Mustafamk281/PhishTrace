@@ -1,0 +1,16 @@
+Received: from host10.cheap.example (host10.cheap.example [203.0.113.20]) by
+ mx1.unimail.example with ESMTPS id 97784023; Tue, 20 Oct 2026 19:45:42 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=micros0ft-support.example; dkim=pass
+ header.d=micros0ft-support.example; dmarc=pass
+ header.from=micros0ft-support.example
+From: SecureBank Support <alert@micros0ft-support.example>
+To: student@unimail.example
+Subject: Verify your account #10
+Date: Tue, 20 Oct 2026 19:45:00 +0000
+Message-ID: <796809627899@micros0ft-support.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Verify your account within 24 hours: http://203.0.113.20/login

@@ -1,0 +1,9 @@
+Received: from relay.example.net by mx1.unimail.example; Thu, 99 Foo 2026 25:61:00 +0000
+From: "Broken Sender" <broken@relay.example.net
+To: student@unimail.example
+This line has no colon and is not a header
+Subject: =?utf-8?Q?malformed=ZZheaders?=
+Date: not-a-real-date
+Content-Type: multipart/mixed; boundary="missing-boundary"
+
+Body without the declared MIME boundary.

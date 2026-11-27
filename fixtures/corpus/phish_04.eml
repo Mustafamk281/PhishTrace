@@ -1,0 +1,17 @@
+Received: from host4.cheap.example (host4.cheap.example [203.0.113.14]) by
+ mx1.unimail.example with ESMTPS id 60830715; Tue, 20 Oct 2026 13:45:07 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=micros0ft-support.example; dkim=fail
+ header.d=micros0ft-support.example; dmarc=fail
+ header.from=micros0ft-support.example
+From: SecureBank Support <alert@micros0ft-support.example>
+To: student@unimail.example
+Reply-To: collect4@dropbox-mail.example
+Subject: Your account has been locked #4
+Date: Tue, 20 Oct 2026 13:45:00 +0000
+Message-ID: <179298692962@micros0ft-support.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please review the policy update at https://micros0ft-support.example/policy

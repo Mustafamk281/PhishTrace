@@ -1,0 +1,33 @@
+Return-Path: <bounce@partner.example>
+Received: from out.partner.example (out.partner.example [198.51.100.37]) by
+ mx1.unimail.example with ESMTPS id 71361427; Wed, 21 Oct 2026 12:15:03 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=partner.example; dkim=pass header.d=partner.example; dmarc=pass
+ header.from=partner.example
+From: Partner Co <info@partner.example>
+To: student@unimail.example
+Subject: Weekly update #27
+Date: Wed, 21 Oct 2026 12:15:00 +0000
+Message-ID: <251006439988@partner.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-2163629862"
+
+--mf-boundary-0-2163629862
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://partner.example/item/27
+
+Thanks
+
+--mf-boundary-0-2163629862
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p><a href=3D"https://partner.example/item/27">partn=
+er.example/item/27</a></p></body></html>
+
+--mf-boundary-0-2163629862--

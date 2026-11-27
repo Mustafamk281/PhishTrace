@@ -1,0 +1,18 @@
+Received: from out.store.unimail.example (out.store.unimail.example
+ [192.0.2.60]) by mx1.unimail.example with ESMTPS id 92342304; Tue, 20 Oct
+ 2026 09:15:02 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=store.unimail.example; dkim=pass header.d=unimail.example;
+ dmarc=pass header.from=store.unimail.example
+From: Campus Store <offers@store.unimail.example>
+To: student@unimail.example
+Reply-To: helpdesk@store-support.example
+Subject: Autumn sale - 20% off
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <161896473257@store.unimail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Shop now: https://bit.ly/campus-sale  Track: http://track.store.unimail.examp=
+le/o/123

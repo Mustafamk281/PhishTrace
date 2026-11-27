@@ -1,0 +1,16 @@
+Received: from host15.cheap.example (host15.cheap.example [203.0.113.25]) by
+ mx1.unimail.example with ESMTPS id 30310815; Wed, 21 Oct 2026 00:45:17 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=unimai1.example; dkim=fail header.d=unimai1.example; dmarc=fail
+ header.from=unimai1.example
+From: SecureBank Support <alert@unimai1.example>
+To: student@unimail.example
+Reply-To: collect15@dropbox-mail.example
+Subject: Payment failed #15
+Date: Wed, 21 Oct 2026 00:45:00 +0000
+Message-ID: <954857965023@unimai1.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Verify your account within 24 hours: http://203.0.113.25/login

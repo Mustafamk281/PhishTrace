@@ -1,0 +1,16 @@
+Received: from host24.cheap.example (host24.cheap.example [203.0.113.34]) by
+ mx1.unimail.example with ESMTPS id 94840145; Wed, 21 Oct 2026 09:45:47 +0000
+Authentication-Results: mx1.unimail.example; spf=fail
+ smtp.mailfrom=securebank-alerts.example; dkim=none
+ header.d=securebank-alerts.example; dmarc=fail
+ header.from=securebank-alerts.example
+From: IT Helpdesk <alert@securebank-alerts.example>
+To: student@unimail.example
+Subject: Verify your account #24
+Date: Wed, 21 Oct 2026 09:45:00 +0000
+Message-ID: <138138925971@securebank-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please review the policy update at https://securebank-alerts.example/policy

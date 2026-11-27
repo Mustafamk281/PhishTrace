@@ -1,0 +1,16 @@
+Received: from host0.cheap.example (host0.cheap.example [203.0.113.10]) by
+ mx1.unimail.example with ESMTPS id 34112701; Tue, 20 Oct 2026 09:45:38 +0000
+Authentication-Results: mx1.unimail.example; spf=fail
+ smtp.mailfrom=securebank-alerts.example; dkim=none
+ header.d=securebank-alerts.example; dmarc=fail
+ header.from=securebank-alerts.example
+From: Billing Team <alert@securebank-alerts.example>
+To: student@unimail.example
+Subject: Payment failed #0
+Date: Tue, 20 Oct 2026 09:45:00 +0000
+Message-ID: <179050837696@securebank-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Verify your account within 24 hours: http://203.0.113.10/login

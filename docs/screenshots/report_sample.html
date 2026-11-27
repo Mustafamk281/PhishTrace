@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>MailForensics report 648e7f82d4de4c81aded5ee3224ebc14</title>
+<style>
+body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;margin:32px;color:#111}
+h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:24px 0 8px;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:4px 6px;vertical-align:top;text-align:left}
+.mono{font-family:Consolas,monospace;font-size:12px;word-break:break-all} .v{font-size:18px;font-weight:700}
+.muted{color:#555} ul{margin:4px 0 0 18px;padding:0}
+</style></head><body>
+<h1>MailForensics — Case Report (sanitised)</h1>
+<div class=muted>Case 648e7f82d4de4c81aded5ee3224ebc14 · exported by analyst at 2026-10-25T13:00:46.103586Z</div>
+<h2>Decision</h2>
+<p class=v>SUSPICIOUS — score 50/100 · severity medium</p>
+<p>Thresholds: suspicious ≥ 35, phishing ≥ 60 ·
+ruleset v2 · engine 1.0.0 · triage: open</p>
+<p><b>Recommended action:</b> Hold the message, warn the recipient not to click links or open attachments, and have an analyst review the listed indicators.</p>
+<h2>Evidence</h2>
+<p>File: phish_html_attachment.eml (848 bytes)<br>
+SHA-256: <span class=mono>e00757d15515a980ef2716031c4337073d0c0167c01f326192161abb8dc7c35d</span><br>MD5: <span class=mono>b5cd6735524290d51842efd1e67b1795</span></p>
+<p>Subject: Voicemail received (0:42)<br>From: Voicemail &lt;n***@voice-msg.example&gt;<br>Date: Tue, 20 Oct 2026 09:15:00 +0000</p>
+<h2>Authentication (FR-3)</h2>
+<p>SPF: <b>none</b> · DKIM: <b>none</b> · DMARC: <b>none</b> · recorded by </p>
+<h2>Indicators</h2>
+<table><tr><th>Rule</th><th>Severity</th><th>Weight</th><th>Explanation and evidence</th></tr><tr><td>ATT-HTML</td><td>medium</td><td>30</td><td>HTML attachments open a local web page, often a fake login form.<ul><li>voicemail_0042.html</li></ul></td></tr><tr><td>AUTH-MISSING</td><td>medium</td><td>10</td><td>No receiving server recorded SPF/DKIM/DMARC results, so the sender cannot be verified.<ul><li>Authentication-Results and Received-SPF headers absent</li></ul></td></tr><tr><td>TL-NO-RECEIVED</td><td>medium</td><td>10</td><td>The message carries no Received headers, so its delivery path cannot be traced. Messages that really travelled through mail servers always have at least one.<ul><li>Received headers: 0</li></ul></td></tr></table>
+<h2>Header timeline (FR-2)</h2>
+<table><tr><th>#</th><th>From</th><th>By</th><th>IP</th><th>Time</th><th>Delay (s)</th></tr><tr><td colspan=6>No Received headers.</td></tr></table>
+<h2>Flagged links (FR-4, defanged)</h2><ul><li>None</li></ul>
+<h2>Attachments (FR-5)</h2>
+<table><tr><th>Name</th><th>Detected</th><th>Bytes</th><th>SHA-256</th><th>Flags</th></tr><tr><td>voicemail_0042.html</td><td>html</td><td>121</td><td class=mono>7c9da82cdfb57f48d98f070616eaa5e1c663c8a35c72369284b6bc41aa036bc9</td><td>ATT-HTML</td></tr></table>
+<h2>Case notes (FR-6)</h2><ul><li>None</li></ul>
+<h2>Integrity</h2>
+<p>Report SHA-256: <span class=mono>97a7ea10e87332e666b6fed57dd09eb25c3ab13fdd409ea305f4c61b0761104a</span><br>
+<span class=muted>Recompute over the JSON export (without this field) to verify the report was not altered.</span></p>
+</body></html>

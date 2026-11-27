@@ -1,0 +1,29 @@
+Received: from host1.cheap.example (host1.cheap.example [203.0.113.11]) by
+ mx1.unimail.example with ESMTPS id 74635686; Tue, 20 Oct 2026 10:45:31 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=paypa1-billing.example; dkim=fail
+ header.d=paypa1-billing.example; dmarc=fail
+ header.from=paypa1-billing.example
+From: SecureBank Support <alert@paypa1-billing.example>
+To: student@unimail.example
+Subject: Action required #1
+Date: Tue, 20 Oct 2026 10:45:00 +0000
+Message-ID: <132195179114@paypa1-billing.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-3359381701"
+
+--mf-boundary-0-3359381701
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Click the secure link.
+
+--mf-boundary-0-3359381701
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<a href=3D"https://paypa1-billing.example/verify">https://www.securebank.exam=
+ple/verify</a>
+
+--mf-boundary-0-3359381701--

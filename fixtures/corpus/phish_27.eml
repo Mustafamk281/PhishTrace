@@ -1,0 +1,29 @@
+Received: from host27.cheap.example (host27.cheap.example [203.0.113.37]) by
+ mx1.unimail.example with ESMTPS id 36134752; Wed, 21 Oct 2026 12:45:01 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=secur3bank.example; dkim=pass header.d=secur3bank.example;
+ dmarc=pass header.from=secur3bank.example
+From: IT Helpdesk <alert@secur3bank.example>
+To: student@unimail.example
+Reply-To: collect27@dropbox-mail.example
+Subject: Payment failed #27
+Date: Wed, 21 Oct 2026 12:45:00 +0000
+Message-ID: <115201012305@secur3bank.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-1710977414"
+
+--mf-boundary-0-1710977414
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+See attached invoice.
+
+--mf-boundary-0-1710977414
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice_27.pdf.exe"
+MIME-Version: 1.0
+
+TVogc3ludGhldGljIGhhcm1sZXNz
+
+--mf-boundary-0-1710977414--

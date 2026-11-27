@@ -1,0 +1,35 @@
+Return-Path: <bounce@library.unimail.example>
+Received: from out.library.unimail.example (out.library.unimail.example
+ [198.51.100.19]) by mx1.unimail.example with ESMTPS id 54436140; Tue, 20 Oct
+ 2026 18:15:14 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=library.unimail.example; dkim=pass
+ header.d=library.unimail.example; dmarc=pass
+ header.from=library.unimail.example
+From: Library <info@library.unimail.example>
+To: student@unimail.example
+Subject: Library due date #9
+Date: Tue, 20 Oct 2026 18:15:00 +0000
+Message-ID: <43260553048@library.unimail.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-9659827732"
+
+--mf-boundary-0-9659827732
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://library.unimail.example/item/9
+
+Thanks
+
+--mf-boundary-0-9659827732
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p><a href=3D"https://library.unimail.example/item/9=
+">library.unimail.example/item/9</a></p></body></html>
+
+--mf-boundary-0-9659827732--

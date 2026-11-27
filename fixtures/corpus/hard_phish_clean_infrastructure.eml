@@ -1,0 +1,16 @@
+Received: from out.bulkmailer.example (out.bulkmailer.example [198.51.100.99])
+ by mx1.unimail.example with ESMTPS id 85117714; Tue, 20 Oct 2026 09:15:02
+ +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=bulkmailer.example; dkim=pass header.d=parcel-tracking.example;
+ dmarc=pass header.from=parcel-tracking.example
+From: Parcel Service <notify@parcel-tracking.example>
+To: student@unimail.example
+Subject: Your parcel could not be delivered
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <437751639244@parcel-tracking.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Pay the 2.99 redelivery fee: https://parcel-tracking.example/pay

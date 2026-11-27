@@ -1,0 +1,17 @@
+Received: from host8.cheap.example (host8.cheap.example [203.0.113.18]) by
+ mx1.unimail.example with ESMTPS id 43787498; Tue, 20 Oct 2026 17:45:14 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=securebank-alerts.example; dkim=fail
+ header.d=securebank-alerts.example; dmarc=fail
+ header.from=securebank-alerts.example
+From: Billing Team <alert@securebank-alerts.example>
+To: student@unimail.example
+Reply-To: collect8@dropbox-mail.example
+Subject: Action required #8
+Date: Tue, 20 Oct 2026 17:45:00 +0000
+Message-ID: <633202545956@securebank-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your account has been locked. Restore access: https://bit.ly/x8

@@ -1,0 +1,16 @@
+Received: from host3.cheap.example (host3.cheap.example [203.0.113.13]) by
+ mx1.unimail.example with ESMTPS id 73043581; Tue, 20 Oct 2026 12:45:25 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=securebank-alerts.example; dkim=none
+ header.d=securebank-alerts.example; dmarc=fail
+ header.from=securebank-alerts.example
+From: IT Helpdesk <alert@securebank-alerts.example>
+To: student@unimail.example
+Subject: Action required #3
+Date: Tue, 20 Oct 2026 12:45:00 +0000
+Message-ID: <508830903851@securebank-alerts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your account has been locked. Restore access: https://bit.ly/x3

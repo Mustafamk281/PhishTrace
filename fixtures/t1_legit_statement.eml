@@ -1,0 +1,39 @@
+Return-Path: <bounce@securebank.example>
+Received: from mx1.unimail.example (mx1.unimail.example [192.0.2.25]) by
+ inbox.unimail.example with ESMTPS id 06922284; Tue, 20 Oct 2026 09:15:04
+ +0000
+Received: from mail-out.securebank.example (mail-out.securebank.example
+ [198.51.100.10]) by mx1.unimail.example with ESMTPS id 32312258; Tue, 20 Oct
+ 2026 09:15:02 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=securebank.example; dkim=pass header.d=securebank.example;
+ dmarc=pass header.from=securebank.example
+From: SecureBank <statements@securebank.example>
+To: student@unimail.example
+Subject: Your October account statement is ready
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <stmt-2026-10@securebank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-6528816339"
+
+--mf-boundary-0-6528816339
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear customer,
+
+Your monthly statement is available in online banking at https://www.secureba=
+nk.example/statements
+
+SecureBank customer care
+
+--mf-boundary-0-6528816339
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Dear customer,</p><p>Your monthly statement is available in <a=
+ href=3D"https://www.securebank.example/statements">www.securebank.example/st=
+atements</a>.</p><p>SecureBank customer care</p></body></html>
+
+--mf-boundary-0-6528816339--

@@ -1,0 +1,262 @@
+[
+  {
+    "file": "legit_00.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_01.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_02.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_03.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_04.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_05.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_06.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_07.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_08.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_09.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_10.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_11.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_12.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_13.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_14.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_15.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_16.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_17.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_18.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_19.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_20.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_21.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_22.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_23.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_24.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_25.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_26.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_27.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_28.eml",
+    "label": "legit"
+  },
+  {
+    "file": "legit_29.eml",
+    "label": "legit"
+  },
+  {
+    "file": "phish_00.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_01.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_02.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_03.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_04.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_05.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_06.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_07.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_08.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_09.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_10.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_11.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_12.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_13.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_14.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_15.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_16.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_17.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_18.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_19.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_20.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_21.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_22.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_23.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_24.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_25.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_26.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_27.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_28.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "phish_29.eml",
+    "label": "phishing"
+  },
+  {
+    "file": "hard_phish_bec_compromised.eml",
+    "label": "phishing",
+    "hard_case": true
+  },
+  {
+    "file": "hard_phish_clean_infrastructure.eml",
+    "label": "phishing",
+    "hard_case": true
+  },
+  {
+    "file": "hard_legit_marketing_shortener.eml",
+    "label": "legit",
+    "hard_case": true
+  },
+  {
+    "file": "hard_legit_security_notice.eml",
+    "label": "legit",
+    "hard_case": true
+  }
+]

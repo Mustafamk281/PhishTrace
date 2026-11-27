@@ -1,0 +1,50 @@
+// Data-flow diagram with trust boundaries (DFD level 1). Render: dot -Tpng dfd.dot -o dfd.png
+digraph DFD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.5, ranksep=0.9, pad=0.3,
+         label="MailForensics — Data-flow diagram with trust boundaries (dashed red = trust boundary)", labelloc=t];
+  node  [fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  // External entities
+  admin   [label="Administrator", shape=box, style="filled", fillcolor="#e8eef7"];
+  analyst [label="Analyst / Operator", shape=box, style="filled", fillcolor="#e8eef7"];
+  viewer  [label="Restricted viewer", shape=box, style="filled", fillcolor="#e8eef7"];
+  emlsrc  [label="Suspicious .eml file\n(UNTRUSTED,\nattacker-controlled)", shape=note, style="filled", fillcolor="#fbe6e4"];
+
+  subgraph cluster_browser {
+    label="TB1: User's browser (semi-trusted)"; style="dashed"; color="#b3261e"; fontcolor="#b3261e";
+    ui [label="P1 Dashboard (static/app.js)\ntextContent-only rendering\nCSP: self only", shape=ellipse, style=filled, fillcolor="#ffffff"];
+  }
+
+  subgraph cluster_server {
+    label="TB2: Local server process, 127.0.0.1 only (trusted)"; style="dashed"; color="#b3261e"; fontcolor="#b3261e";
+    api  [label="P2 API / service layer\nsession + CSRF + RBAC\nvalidation, rate limit,\nsafe errors", shape=ellipse, style=filled, fillcolor="#fff7e0"];
+    subgraph cluster_engine {
+      label="TB3: Parsing sandbox boundary — untrusted bytes parsed, never executed/fetched"; style="dashed"; color="#b3261e"; fontcolor="#b3261e";
+      eng [label="P3 Security engine\nFR-1 validate+parse → FR-2 timeline →\nFR-3 SPF/DKIM/DMARC → FR-4 URLs →\nFR-5 attachment hashes → scoring", shape=ellipse, style=filled, fillcolor="#fde8e8"];
+    }
+    rep  [label="P4 Report builder (FR-7)\nmask, defang, hash", shape=ellipse, style=filled, fillcolor="#fff7e0"];
+  }
+
+  subgraph cluster_disk {
+    label="TB4: Local disk — instance/ (OS file permissions)"; style="dashed"; color="#b3261e"; fontcolor="#b3261e";
+    db   [label="D1 SQLite DB\nusers, sessions(hashed), cases,\nanalyses, notes, rule versions", shape=cylinder, style=filled, fillcolor="#eef6ee"];
+    aud  [label="D2 Audit log\nappend-only + SHA-256 chain", shape=cylinder, style=filled, fillcolor="#eef6ee"];
+    ev   [label="D3 Evidence store\n<sha256>.eml.bin (0600)", shape=cylinder, style=filled, fillcolor="#eef6ee"];
+  }
+
+  emlsrc  -> ui   [label="selected by analyst"];
+  analyst -> ui   [label="credentials, uploads,\nnotes, triage"];
+  admin   -> ui   [label="rules, users,\naudit review"];
+  viewer  -> ui   [label="read summaries"];
+  ui  -> api [label="HTTPS-ready HTTP (localhost)\nHttpOnly SameSite=Strict cookie\n+ X-CSRF-Token"];
+  api -> ui  [label="JSON (no stack traces),\nsanitised views by role"];
+  api -> eng [label="validated bytes (≤2 MiB)\n+ ruleset version"];
+  eng -> api [label="decision + evidence\n(rule ids, weights, reasons)"];
+  api -> db  [label="parameterised SQL"];
+  api -> aud [label="redacted events"];
+  api -> ev  [label="raw bytes (hash-named)"];
+  ev  -> api [label="re-analysis after\nhash verification"];
+  api -> rep [label="case + notes"];
+  rep -> ui  [label="JSON / HTML download\n(report SHA-256)"];
+}

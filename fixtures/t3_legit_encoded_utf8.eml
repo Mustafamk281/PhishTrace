@@ -1,0 +1,18 @@
+Return-Path: <notify@unimail.example>
+Received: from smtp.unimail.example (smtp.unimail.example [192.0.2.40]) by
+ mx1.unimail.example with ESMTPS id 31437725; Tue, 20 Oct 2026 09:15:01 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=unimail.example; dkim=pass header.d=unimail.example; dmarc=pass
+ header.from=unimail.example
+From: Unimail Notifications <notify@unimail.example>
+To: student@unimail.example
+Subject: Ihr Konto wurde aktualisiert =?utf-8?q?=E2=80=93_Best=C3=A4tigung?=
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <5656649996@unimail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+SGFsbG8sCgpJaHJlIEVpbnN0ZWxsdW5nZW4gd3VyZGVuIGdlc3BlaWNoZXJ0LiBHcsO8w59lIGF1
+cyBMYWhvcmUg4oCUINiz2YTYp9mFCmh0dHBzOi8vcG9ydGFsLnVuaW1haWwuZXhhbXBsZS9zZXR0
+aW5ncwo=

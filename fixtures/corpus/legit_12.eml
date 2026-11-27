@@ -1,0 +1,20 @@
+Return-Path: <bounce@partner.example>
+Received: from out.partner.example (out.partner.example [198.51.100.22]) by
+ mx1.unimail.example with ESMTPS id 71361427; Tue, 20 Oct 2026 21:15:30 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=partner.example; dkim=pass header.d=partner.example; dmarc=pass
+ header.from=partner.example
+From: Partner Co <info@partner.example>
+To: student@unimail.example
+Subject: Statement available #12
+Date: Tue, 20 Oct 2026 21:15:00 +0000
+Message-ID: <10941161215@partner.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://partner.example/item/12
+
+Thanks

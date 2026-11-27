@@ -1,0 +1,33 @@
+Return-Path: <bounce@news.example.org>
+Received: from out.news.example.org (out.news.example.org [198.51.100.28]) by
+ mx1.unimail.example with ESMTPS id 53122868; Wed, 21 Oct 2026 03:15:23 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=news.example.org; dkim=pass header.d=news.example.org;
+ dmarc=pass header.from=news.example.org
+From: Newsletter <info@news.example.org>
+To: student@unimail.example
+Subject: Statement available #18
+Date: Wed, 21 Oct 2026 03:15:00 +0000
+Message-ID: <340261342518@news.example.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-7653911501"
+
+--mf-boundary-0-7653911501
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://news.example.org/item/18
+
+Thanks
+
+--mf-boundary-0-7653911501
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p><a href=3D"https://news.example.org/item/18">news=
+.example.org/item/18</a></p></body></html>
+
+--mf-boundary-0-7653911501--

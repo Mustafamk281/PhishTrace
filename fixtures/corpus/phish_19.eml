@@ -1,0 +1,15 @@
+Received: from host19.cheap.example (host19.cheap.example [203.0.113.29]) by
+ mx1.unimail.example with ESMTPS id 80486153; Wed, 21 Oct 2026 04:45:51 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=account-check.example; dkim=none
+ header.d=account-check.example; dmarc=fail header.from=account-check.example
+From: Billing Team <alert@account-check.example>
+To: student@unimail.example
+Subject: Your account has been locked #19
+Date: Wed, 21 Oct 2026 04:45:00 +0000
+Message-ID: <743306547503@account-check.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please review the policy update at https://account-check.example/policy

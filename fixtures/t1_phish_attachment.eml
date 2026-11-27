@@ -1,0 +1,46 @@
+Received: from unknown (unknown [203.0.113.77]) by mx1.unimail.example with
+ ESMTPS id 19765786; Tue, 20 Oct 2026 09:15:05 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=vendor-payments.example; dkim=fail
+ header.d=vendor-payments.example; dmarc=fail
+ header.from=vendor-payments.example
+From: Accounts <billing@vendor-payments.example>
+To: student@unimail.example
+Subject: Invoice #88213 overdue - payment required
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <257402111773@vendor-payments.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-2607159190"
+
+--mf-boundary-0-2607159190
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Please review the attached overdue invoice and update your payment details to=
+day.
+
+--mf-boundary-0-2607159190
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_88213.pdf.exe"
+MIME-Version: 1.0
+
+TVqQACBoYXJtbGVzcyBzeW50aGV0aWMgdGVzdCBieXRlcyAtIG5vdCBhIHJlYWwgcHJvZ3JhbQ==
+
+--mf-boundary-0-2607159190
+Content-Type: application/vnd.ms-word.document.macroEnabled.12
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Payment_Form.docm"
+MIME-Version: 1.0
+
+UEsDBCBzeW50aGV0aWMgZG9jbSBwbGFjZWhvbGRlcg==
+
+--mf-boundary-0-2607159190
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Remittance.pdf"
+MIME-Version: 1.0
+
+UEsDBCBzeW50aGV0aWMgemlwIHBsYWNlaG9sZGVy
+
+--mf-boundary-0-2607159190--

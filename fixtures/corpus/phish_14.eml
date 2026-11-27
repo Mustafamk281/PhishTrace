@@ -1,0 +1,16 @@
+Received: from host14.cheap.example (host14.cheap.example [203.0.113.24]) by
+ mx1.unimail.example with ESMTPS id 07894119; Tue, 20 Oct 2026 23:45:56 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=unimai1.example; dkim=pass header.d=unimai1.example; dmarc=pass
+ header.from=unimai1.example
+From: IT Helpdesk <alert@unimai1.example>
+To: student@unimail.example
+Reply-To: collect14@dropbox-mail.example
+Subject: Action required #14
+Date: Tue, 20 Oct 2026 23:45:00 +0000
+Message-ID: <814524080460@unimai1.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Please review the policy update at https://unimai1.example/policy

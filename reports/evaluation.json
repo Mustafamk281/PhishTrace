@@ -1,0 +1,227 @@
+{
+  "default": {
+    "samples": 74,
+    "tp": 35,
+    "fn": 2,
+    "fp": 1,
+    "tn": 36,
+    "accuracy": 0.9595,
+    "precision": 0.9722,
+    "recall": 0.9459,
+    "false_positive_rate": 0.027,
+    "false_negative_rate": 0.0541,
+    "latency_ms": {
+      "mean": 4.94,
+      "p50": 4.17,
+      "p95": 7.76,
+      "max": 9.83
+    },
+    "rule_coverage": {
+      "fired": [
+        "ATT-DOUBLE-EXT",
+        "ATT-HTML",
+        "ATT-MACRO",
+        "ATT-RISKY-EXT",
+        "ATT-TYPE-MISMATCH",
+        "AUTH-DKIM-FAIL",
+        "AUTH-DKIM-NONE",
+        "AUTH-DMARC-FAIL",
+        "AUTH-MISSING",
+        "AUTH-SPF-FAIL",
+        "AUTH-SPF-SOFTFAIL",
+        "CNT-URGENCY",
+        "HDR-DISPLAYNAME-SPOOF",
+        "HDR-ENCODED",
+        "HDR-LOOKALIKE-SENDER",
+        "HDR-MIXED-SCRIPT",
+        "HDR-REPLYTO-MISMATCH",
+        "HDR-RETURNPATH-MISMATCH",
+        "TL-CLOCK-ANOMALY",
+        "TL-LONG-DELAY",
+        "TL-NO-RECEIVED",
+        "URL-AT-SIGN",
+        "URL-IP-HOST",
+        "URL-LOOKALIKE",
+        "URL-MANY-SUBDOMAINS",
+        "URL-NO-HTTPS",
+        "URL-PUNYCODE",
+        "URL-SHORTENER",
+        "URL-SUSPICIOUS-TLD",
+        "URL-TEXT-HREF-MISMATCH"
+      ],
+      "never_fired": [
+        "HDR-DATE-INVALID",
+        "HDR-MALFORMED",
+        "HDR-MSGID-DUPLICATE"
+      ],
+      "percent": 90.9
+    },
+    "errors": [
+      {
+        "file": "hard_phish_bec_compromised.eml",
+        "label": "phishing",
+        "verdict": "clean",
+        "score": 0,
+        "flagged": false,
+        "rules": []
+      },
+      {
+        "file": "hard_phish_clean_infrastructure.eml",
+        "label": "phishing",
+        "verdict": "clean",
+        "score": 0,
+        "flagged": false,
+        "rules": []
+      },
+      {
+        "file": "hard_legit_marketing_shortener.eml",
+        "label": "legit",
+        "verdict": "suspicious",
+        "score": 30,
+        "flagged": true,
+        "rules": [
+          "HDR-REPLYTO-MISMATCH",
+          "URL-SHORTENER",
+          "URL-NO-HTTPS"
+        ]
+      }
+    ]
+  },
+  "phishing_only": {
+    "samples": 74,
+    "tp": 33,
+    "fn": 4,
+    "fp": 0,
+    "tn": 37,
+    "accuracy": 0.9459,
+    "precision": 1.0,
+    "recall": 0.8919,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.1081,
+    "latency_ms": {
+      "mean": 3.35,
+      "p50": 3.25,
+      "p95": 5.09,
+      "max": 8.37
+    },
+    "rule_coverage": {
+      "fired": [
+        "ATT-DOUBLE-EXT",
+        "ATT-HTML",
+        "ATT-MACRO",
+        "ATT-RISKY-EXT",
+        "ATT-TYPE-MISMATCH",
+        "AUTH-DKIM-FAIL",
+        "AUTH-DKIM-NONE",
+        "AUTH-DMARC-FAIL",
+        "AUTH-MISSING",
+        "AUTH-SPF-FAIL",
+        "AUTH-SPF-SOFTFAIL",
+        "CNT-URGENCY",
+        "HDR-DISPLAYNAME-SPOOF",
+        "HDR-ENCODED",
+        "HDR-LOOKALIKE-SENDER",
+        "HDR-MIXED-SCRIPT",
+        "HDR-REPLYTO-MISMATCH",
+        "HDR-RETURNPATH-MISMATCH",
+        "TL-CLOCK-ANOMALY",
+        "TL-LONG-DELAY",
+        "TL-NO-RECEIVED",
+        "URL-AT-SIGN",
+        "URL-IP-HOST",
+        "URL-LOOKALIKE",
+        "URL-MANY-SUBDOMAINS",
+        "URL-NO-HTTPS",
+        "URL-PUNYCODE",
+        "URL-SHORTENER",
+        "URL-SUSPICIOUS-TLD",
+        "URL-TEXT-HREF-MISMATCH"
+      ],
+      "never_fired": [
+        "HDR-DATE-INVALID",
+        "HDR-MALFORMED",
+        "HDR-MSGID-DUPLICATE"
+      ],
+      "percent": 90.9
+    },
+    "errors": [
+      {
+        "file": "phish_19.eml",
+        "label": "phishing",
+        "verdict": "suspicious",
+        "score": 35,
+        "flagged": false,
+        "rules": [
+          "AUTH-DMARC-FAIL",
+          "AUTH-DKIM-NONE",
+          "CNT-URGENCY"
+        ]
+      },
+      {
+        "file": "hard_phish_bec_compromised.eml",
+        "label": "phishing",
+        "verdict": "clean",
+        "score": 0,
+        "flagged": false,
+        "rules": []
+      },
+      {
+        "file": "hard_phish_clean_infrastructure.eml",
+        "label": "phishing",
+        "verdict": "clean",
+        "score": 0,
+        "flagged": false,
+        "rules": []
+      },
+      {
+        "file": "phish_html_attachment.eml",
+        "label": "phishing",
+        "verdict": "suspicious",
+        "score": 30,
+        "flagged": false,
+        "rules": [
+          "ATT-HTML",
+          "AUTH-MISSING",
+          "TL-NO-RECEIVED"
+        ]
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "suspicious_threshold": 10,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.9459,
+      "recall": 0.9459
+    },
+    {
+      "suspicious_threshold": 20,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9722,
+      "recall": 0.9459
+    },
+    {
+      "suspicious_threshold": 30,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.9722,
+      "recall": 0.9459
+    },
+    {
+      "suspicious_threshold": 40,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8919
+    },
+    {
+      "suspicious_threshold": 50,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.8919
+    }
+  ]
+}

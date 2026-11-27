@@ -1,0 +1,21 @@
+Return-Path: <bounce@securebank.example>
+Received: from out.securebank.example (out.securebank.example [198.51.100.11])
+ by mx1.unimail.example with ESMTPS id 03496408; Tue, 20 Oct 2026 10:15:29
+ +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=securebank.example; dkim=pass header.d=securebank.example;
+ dmarc=pass header.from=securebank.example
+From: SecureBank <info@securebank.example>
+To: student@unimail.example
+Subject: Your receipt #1
+Date: Tue, 20 Oct 2026 10:15:00 +0000
+Message-ID: <697786527780@securebank.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://securebank.example/item/1
+
+Thanks

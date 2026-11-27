@@ -1,0 +1,30 @@
+Received: from host21.cheap.example (host21.cheap.example [203.0.113.31]) by
+ mx1.unimail.example with ESMTPS id 70255921; Wed, 21 Oct 2026 06:45:46 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=micros0ft-support.example; dkim=fail
+ header.d=micros0ft-support.example; dmarc=fail
+ header.from=micros0ft-support.example
+From: Billing Team <alert@micros0ft-support.example>
+To: student@unimail.example
+Reply-To: collect21@dropbox-mail.example
+Subject: Verify your account #21
+Date: Wed, 21 Oct 2026 06:45:00 +0000
+Message-ID: <107446675735@micros0ft-support.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-8278583039"
+
+--mf-boundary-0-8278583039
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Click the secure link.
+
+--mf-boundary-0-8278583039
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<a href=3D"https://micros0ft-support.example/verify">https://www.securebank.e=
+xample/verify</a>
+
+--mf-boundary-0-8278583039--

@@ -1,0 +1,15 @@
+Received: from host18.cheap.example (host18.cheap.example [203.0.113.28]) by
+ mx1.unimail.example with ESMTPS id 24520383; Wed, 21 Oct 2026 03:45:06 +0000
+Authentication-Results: mx1.unimail.example; spf=softfail
+ smtp.mailfrom=secur3bank.example; dkim=fail header.d=secur3bank.example;
+ dmarc=fail header.from=secur3bank.example
+From: SecureBank Support <alert@secur3bank.example>
+To: student@unimail.example
+Subject: Unusual sign-in activity #18
+Date: Wed, 21 Oct 2026 03:45:00 +0000
+Message-ID: <111828843121@secur3bank.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your account has been locked. Restore access: https://bit.ly/x18

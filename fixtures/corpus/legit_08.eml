@@ -1,0 +1,33 @@
+Return-Path: <bounce@unimail.example>
+Received: from out.unimail.example (out.unimail.example [198.51.100.18]) by
+ mx1.unimail.example with ESMTPS id 61161141; Tue, 20 Oct 2026 17:15:10 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=unimail.example; dkim=pass header.d=unimail.example; dmarc=pass
+ header.from=unimail.example
+From: Unimail IT <info@unimail.example>
+To: student@unimail.example
+Subject: Statement available #8
+Date: Tue, 20 Oct 2026 17:15:00 +0000
+Message-ID: <697242038873@unimail.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-8568619669"
+
+--mf-boundary-0-8568619669
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://unimail.example/item/8
+
+Thanks
+
+--mf-boundary-0-8568619669
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p><a href=3D"https://unimail.example/item/8">unimai=
+l.example/item/8</a></p></body></html>
+
+--mf-boundary-0-8568619669--

@@ -1,0 +1,22 @@
+Return-Path: <bounce@library.unimail.example>
+Received: from out.library.unimail.example (out.library.unimail.example
+ [198.51.100.31]) by mx1.unimail.example with ESMTPS id 54436140; Wed, 21 Oct
+ 2026 06:15:09 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=library.unimail.example; dkim=pass
+ header.d=library.unimail.example; dmarc=pass
+ header.from=library.unimail.example
+From: Library <info@library.unimail.example>
+To: student@unimail.example
+Subject: Your receipt #21
+Date: Wed, 21 Oct 2026 06:15:00 +0000
+Message-ID: <748399022864@library.unimail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://library.unimail.example/item/21
+
+Thanks

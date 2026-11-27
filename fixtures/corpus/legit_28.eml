@@ -1,0 +1,47 @@
+Return-Path: <bounce@securebank.example>
+Received: from out.securebank.example (out.securebank.example [198.51.100.38])
+ by mx1.unimail.example with ESMTPS id 03496408; Wed, 21 Oct 2026 13:15:26
+ +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=securebank.example; dkim=pass header.d=securebank.example;
+ dmarc=pass header.from=securebank.example
+From: SecureBank <info@securebank.example>
+To: student@unimail.example
+Subject: Statement available #28
+Date: Wed, 21 Oct 2026 13:15:00 +0000
+Message-ID: <150636618776@securebank.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-6825041236"
+
+--mf-boundary-0-6825041236
+Content-Type: multipart/alternative; boundary="mf-boundary-1-6825041236"
+
+--mf-boundary-1-6825041236
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://securebank.example/item/28
+
+Thanks
+
+--mf-boundary-1-6825041236
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,</p><p><a href=3D"https://securebank.example/item/28">se=
+curebank.example/item/28</a></p></body></html>
+
+--mf-boundary-1-6825041236--
+
+--mf-boundary-0-6825041236
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="document_28.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgc3ludGhldGljCiUlRU9G
+
+--mf-boundary-0-6825041236--

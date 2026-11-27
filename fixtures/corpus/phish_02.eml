@@ -1,0 +1,30 @@
+Received: from host2.cheap.example (host2.cheap.example [203.0.113.12]) by
+ mx1.unimail.example with ESMTPS id 09728583; Tue, 20 Oct 2026 11:45:43 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=micros0ft-support.example; dkim=none
+ header.d=micros0ft-support.example; dmarc=fail
+ header.from=micros0ft-support.example
+From: IT Helpdesk <alert@micros0ft-support.example>
+To: student@unimail.example
+Reply-To: collect2@dropbox-mail.example
+Subject: Verify your account #2
+Date: Tue, 20 Oct 2026 11:45:00 +0000
+Message-ID: <671375372457@micros0ft-support.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-3172986210"
+
+--mf-boundary-0-3172986210
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+See attached invoice.
+
+--mf-boundary-0-3172986210
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice_2.pdf.exe"
+MIME-Version: 1.0
+
+TVogc3ludGhldGljIGhhcm1sZXNz
+
+--mf-boundary-0-3172986210--

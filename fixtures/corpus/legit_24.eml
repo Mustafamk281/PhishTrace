@@ -1,0 +1,33 @@
+Return-Path: <bounce@news.example.org>
+Received: from out.news.example.org (out.news.example.org [198.51.100.34]) by
+ mx1.unimail.example with ESMTPS id 53122868; Wed, 21 Oct 2026 09:15:15 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=news.example.org; dkim=pass header.d=news.example.org;
+ dmarc=pass header.from=news.example.org
+From: Newsletter <info@news.example.org>
+To: student@unimail.example
+Subject: Reminder: class schedule #24
+Date: Wed, 21 Oct 2026 09:15:00 +0000
+Message-ID: <172524983895@news.example.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mf-boundary-0-7113083155"
+
+--mf-boundary-0-7113083155
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Details are at https://news.example.org/item/24
+
+Thanks
+
+--mf-boundary-0-7113083155
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="document_24.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgc3ludGhldGljCiUlRU9G
+
+--mf-boundary-0-7113083155--

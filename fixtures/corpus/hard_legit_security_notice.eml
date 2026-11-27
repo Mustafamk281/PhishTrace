@@ -1,0 +1,16 @@
+Received: from smtp.unimail.example (smtp.unimail.example [192.0.2.40]) by
+ mx1.unimail.example with ESMTPS id 31437725; Tue, 20 Oct 2026 09:15:01 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=unimail.example; dkim=pass header.d=unimail.example; dmarc=pass
+ header.from=unimail.example
+From: Unimail IT <it@unimail.example>
+To: student@unimail.example
+Subject: Password expiry reminder
+Date: Tue, 20 Oct 2026 09:15:00 +0000
+Message-ID: <72721153148@unimail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your password expires soon. Change it within 24 hours at https://portal.unima=
+il.example/password (IT will never ask you to confirm your password by email).

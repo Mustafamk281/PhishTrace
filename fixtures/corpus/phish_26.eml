@@ -1,0 +1,29 @@
+Received: from host26.cheap.example (host26.cheap.example [203.0.113.36]) by
+ mx1.unimail.example with ESMTPS id 70467234; Wed, 21 Oct 2026 11:45:17 +0000
+Authentication-Results: mx1.unimail.example; spf=pass
+ smtp.mailfrom=secur3bank.example; dkim=none header.d=secur3bank.example;
+ dmarc=fail header.from=secur3bank.example
+From: SecureBank Support <alert@secur3bank.example>
+To: student@unimail.example
+Reply-To: collect26@dropbox-mail.example
+Subject: Payment failed #26
+Date: Wed, 21 Oct 2026 11:45:00 +0000
+Message-ID: <710858512742@secur3bank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="mf-boundary-0-1334176307"
+
+--mf-boundary-0-1334176307
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Click the secure link.
+
+--mf-boundary-0-1334176307
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<a href=3D"https://secur3bank.example/verify">https://www.securebank.example/=
+verify</a>
+
+--mf-boundary-0-1334176307--
