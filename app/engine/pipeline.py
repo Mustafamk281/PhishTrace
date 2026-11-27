@@ -50,15 +50,28 @@ def score(findings: list[dict], config: dict) -> dict:
             "score_breakdown": sorted(breakdown, key=lambda b: -b["weight"])}
 
 
-def analyze_eml(data: bytes, filename: str, config: dict, ruleset_version: int, *,
-                max_bytes: int, max_parts: int = 200, max_header_lines: int = 500,
-                max_attachments: int = 25, max_urls: int = 500, extra_findings: list[dict] | None = None) -> dict:
+def analyze_eml(
+    data: bytes,
+    filename: str,
+    config: dict,
+    ruleset_version: int,
+    *,
+    max_bytes: int,
+    max_parts: int = 200,
+    max_header_lines: int = 500,
+    max_attachments: int = 25,
+    max_urls: int = 500,
+    extra_findings: list[dict] | None = None,
+    include_ml: bool = False
+) -> dict:
     started = time.perf_counter()
     validate_upload(filename, data, max_bytes=max_bytes, max_header_lines=max_header_lines)   # FR-1 (reject early)
     hashes = evidence_hashes(data)
     msg, upload_info, f_upload = parse_message(data, max_parts=max_parts)                      # FR-1 parse
     timeline, f_timeline = build_timeline(msg, config)                                          # FR-2
-    auth, f_auth = analyze_authentication(msg, config)                                          # FR-3
+    auth, f_auth = analyze_authentication(msg, config)     
+    auth["trust_status"] = "unverified"
+    auth["live_verification_performed"] = False                                     # FR-3
     urls, f_urls, (plain, html) = analyze_urls(msg, config, max_urls)                           # FR-4
     attachments, f_att = analyze_attachments(msg, max_attachments)                              # FR-5
     subject = safe_header(msg, "Subject")
@@ -70,6 +83,30 @@ def analyze_eml(data: bytes, filename: str, config: dict, ruleset_version: int, 
 
     all_findings = merge(f_upload + f_timeline + f_auth + f_urls + f_att + f_content + (extra_findings or []))
     scored = score(all_findings, config)
+    ml_output = {}
+
+    if include_ml:
+
+        from .url_classifier import (
+            analyze_ml,
+            build_hybrid
+        )
+
+        ml_result = analyze_ml(
+            plain,
+            html,
+            max_urls=max_urls
+        )
+
+        hybrid_result = build_hybrid(
+            scored["verdict"],
+            ml_result
+        )
+
+        ml_output = {
+            "ml": ml_result,
+            "hybrid": hybrid_result
+        }
     latency = round((time.perf_counter() - started) * 1000, 2)
     to_header = safe_header(msg, "To")
     return {
@@ -91,5 +128,5 @@ def analyze_eml(data: bytes, filename: str, config: dict, ruleset_version: int, 
         "score_breakdown": scored["score_breakdown"],
         "stages": {"upload": upload_info, "timeline": timeline, "authentication": auth,
                    "urls": urls, "attachments": attachments},
-        "latency_ms": latency,
+        "latency_ms": latency,**ml_output,
     }

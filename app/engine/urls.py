@@ -38,7 +38,12 @@ def body_texts(msg: EmailMessage, max_chars: int = 500_000) -> tuple[str, str]:
     return "\n".join(plain)[:max_chars], "\n".join(html)[:max_chars]
 
 
-def extract_links(plain: str, html: str, limit: int = 500) -> list[dict]:
+def extract_links(
+    plain: str,
+    html: str,
+    limit: int = 500,
+    max_href_length: int | None = 2000
+) -> list[dict]:
     links: list[dict] = []
     seen = set()
 
@@ -48,8 +53,14 @@ def extract_links(plain: str, html: str, limit: int = 500) -> list[dict]:
         if not href or key in seen or len(links) >= limit:
             return
         seen.add(key)
-        links.append({"href": href[:2000], "text": " ".join(text.split())[:300], "source": source})
-
+        links.append({
+            "href": (
+                href if max_href_length is None
+                else href[:max_href_length]
+            ),
+            "text": " ".join(text.split())[:300],
+            "source": source
+        })
     if html:
         soup = BeautifulSoup(html, "html.parser")
         for a in soup.find_all("a", href=True):

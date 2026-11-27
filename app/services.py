@@ -228,7 +228,7 @@ class Service:
             result = analyze_eml(data, safe_name, cfg, version, max_bytes=self.settings.max_upload_bytes,
                                  max_parts=self.settings.max_mime_parts,
                                  max_header_lines=self.settings.max_header_lines,
-                                 max_attachments=self.settings.max_attachments, max_urls=self.settings.max_urls)
+                                 max_attachments=self.settings.max_attachments, max_urls=self.settings.max_urls,include_ml=True)
             if result["message_id"]:
                 msgid_hash = hashlib.sha256(result["message_id"].lower().encode()).hexdigest()
                 others = self.repo.find_cases_by_message_id(msgid_hash)
@@ -241,7 +241,7 @@ class Service:
                                          max_parts=self.settings.max_mime_parts,
                                          max_header_lines=self.settings.max_header_lines,
                                          max_attachments=self.settings.max_attachments,
-                                         max_urls=self.settings.max_urls, extra_findings=extra)
+                                         max_urls=self.settings.max_urls, extra_findings=extra,include_ml=True)
         except AppError as exc:
             self.audit("case.reject", "rejected", user, ip=ip,
                        details={"filename": safe_name, "size": len(data), "code": exc.code, "reason": exc.message})
@@ -308,7 +308,7 @@ class Service:
             extra = [finding("HDR-MSGID-DUPLICATE", "Another case has the same Message-ID but different bytes.",
                              [f"related case: {o}" for o in others])]
         result = analyze_eml(data, case["original_filename"], cfg, version, max_bytes=self.settings.max_upload_bytes,
-                             extra_findings=extra)
+                             extra_findings=extra,include_ml=True)
         result.pop("message_id", None)
         prev = self.repo.get_analysis(case["latest_analysis_id"])
         self.repo.add_analysis(self._analysis_row(case_id, user, result))
