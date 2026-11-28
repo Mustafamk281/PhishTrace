@@ -1,6 +1,6 @@
 # PhishTrace: An Explainable Forensic Portal for Email Header and Phishing Analysis
 
-Information Security project | M. Mustafa (23L-0596), Zeeshan Zahid (23L-0645) | 27 November 2026
+Information Security project | M. Mustafa (23L-0596), Zeeshan Zahid (23L-0645), Muhammad Hassan Tariq (Roll No. 1001) | 27 November 2026
 
 ## 1. Introduction and objectives
 
@@ -182,7 +182,7 @@ The repository README documents installation and startup. The accompanying metho
 
 ### References
 
-1. PhishTrace project proposal, M. Mustafa and Zeeshan Zahid. Original project requirements and scope.
+1. PhishTrace project proposal, M. Mustafa, Zeeshan Zahid, and Muhammad Hassan Tariq. Original project requirements and scope.
 
 2. PhiUSIIL Phishing URL dataset. UCI Machine Learning Repository, dataset 967. https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset
 
@@ -191,3 +191,22 @@ The repository README documents installation and startup. The accompanying metho
 4. Hannousse, A., & Yahiouche, S. (2021). Towards benchmark datasets for machine learning based website phishing detection: An experimental study. https://doi.org/10.1016/j.engappai.2021.104347
 
 5. Project-generated evaluation records: reports/ml/robust/, reports/ml/hybrid_evaluation.json, and local regression output dated 27 November 2026.
+
+---
+
+## Appendix A — Individual Contribution Statements
+
+| Member | Roll No. | Role & Primary Deliverables |
+|---|---|---|
+| M. Mustafa | 23L-0596 | **Classical ML Pipeline, Bias Diagnosis & Evaluation:** Designed and implemented the 32 offline lexical URL features (`app/engine/url_features.py`), curated and audited the PhiUSIIL, LegitPhish, and Hannousse datasets (`scripts/prepare_dataset.py`, `audit_dataset.py`, `audit_external_dataset.py`), diagnosed structural shortcut bias in the initial PhiUSIIL model (`scripts/diagnose_ml.py`), trained and selected the domain-disjoint Hannousse Random Forest using `StratifiedGroupKFold` (`scripts/train_models.py`, `train_robust_models.py`), integrated the trusted model loader, tree-path local explanations, and Hybrid V3 advisory policy (`app/engine/url_classifier.py`, `deployed_model.py`, `ml_scope.py`, `ml_performance.py`), ran hybrid/email benchmarks (`scripts/evaluate_hybrid.py`, `evaluate_candidate_emails.py`), authored `docs/11_ml_methodology.md`, and wrote the ML test suites (`tests/test_ml_*.py`, `tests/test_url_features.py`). |
+| Zeeshan Zahid | 23L-0645 | **Backend API, Authentication, Security & Repository Layer:** Implemented the FastAPI HTTP endpoints, CSRF enforcement, security headers, and safe error handling (`app/main.py`, `app/errors.py`, `app/schemas.py`), server-side business logic and RBAC authorization (`app/services.py`), PBKDF2-HMAC-SHA256 password hashing, session lifecycle, and rate limiting/lockout (`app/security.py`), SQLite persistence, content-addressed evidence storage, and the trigger-enforced SHA-256 hash-chained audit log (`app/repository.py`), secret/PII redaction (`app/redact.py`), the 16-threat STRIDE security analysis (`docs/03_threat_model.md`), and the authorization, audit-integrity, rule-governance, and security regression tests (`tests/test_authz.py`, `tests/test_audit.py`, `tests/test_admin_rules.py`, `tests/test_security_regressions.py`). |
+| Muhammad Hassan Tariq | 1001 | **Core Forensic Engine, Frontend UI, Reporting & QA:** Built the five-stage deterministic forensic engine (`app/engine/upload.py`, `timeline.py`, `auth_results.py`, `urls.py`, `attachments.py`, `rules.py`, `domains.py`, `pipeline.py`), sanitised JSON/HTML report generation with self-verifying SHA-256 checksums (`app/engine/report.py`), IOC extraction and related-case correlation (`app/engine/ioc.py`, `app/ioc_service.py`), the vanilla HTML/CSS/JS browser interface (`static/index.html`, `static/app.js`, `static/style.css`), synthetic email fixture generation and rule evaluation (`scripts/make_fixtures.py`, `scripts/evaluate.py`), mandatory evaluation tests (`tests/test_t1`–`test_t6`, `tests/test_t_final_robustness.py`, `tests/test_ioc.py`, `tests/test_report_privacy.py`), and system/user/admin documentation (`docs/01_design_specification.md`, `02_architecture.md`, `04_test_plan.md`–`09_demo_script.md`). |
+
+### Statement — M. Mustafa (23L-0596)
+I led the classical machine learning extension and evaluation for PhishTrace, covering offline lexical URL feature engineering, dataset auditing, domain-grouped cross-validation, model selection, local tree-path explainability, Hybrid V3 advisory integration, ML performance reporting, and the ML test suites.
+
+### Statement — Zeeshan Zahid (23L-0645)
+I led the backend API, authentication, authorization, persistence, and security hardening of PhishTrace, covering FastAPI routing, PBKDF2/session/CSRF controls, server-side RBAC, SQLite storage, the tamper-evident hash-chained audit trail, secret redaction, STRIDE threat modeling, and security/audit tests.
+
+### Statement — Muhammad Hassan Tariq (Roll No. 1001)
+I led the rule-based forensic engine, browser interface, reporting, IOC correlation, and QA test fixtures for PhishTrace, covering safe EML parsing, header/auth/URL/attachment analysis, sanitised report export, the frontend dashboard, synthetic evaluation fixtures, mandatory T1–T6/T-final tests, and core documentation.

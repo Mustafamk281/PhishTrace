@@ -1,6 +1,6 @@
 # PhishTrace: An Explainable Forensic Portal for Email Header and Phishing Analysis
 
-Information Security project | M. Mustafa (23L-0596) and Zeeshan Zahid (23L-0645).
+Information Security project | M. Mustafa (23L-0596), Zeeshan Zahid (23L-0645), and Muhammad Hassan Tariq (Roll No. 1001).
 
 PhishTrace is a local email forensic application. It analyzes saved EML evidence, records named rule findings, computes evidence hashes, and provides an explainable classical URL classifier as an advisory signal. It does not visit extracted URLs, render email HTML as active content, or execute attachments.
 
